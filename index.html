@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#about">Skip to content</a>
   <!-- Scroll Progress Indicator -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -154,33 +155,33 @@
 
             <div class="hero-stats-row">
               <div class="stat-item">
-                <span class="stat-value">9.845<span>/10</span></span>
+                <span class="stat-value"><b data-count="9.845" data-dec="3" style="font-weight:800;">9.845</b><span>/10</span></span>
                 <span class="stat-label">B.Tech CGPA</span>
               </div>
               <div class="stat-item">
-                <span class="stat-value">8<span>+</span></span>
+                <span class="stat-value"><b data-count="8" style="font-weight:800;">8</b><span>+</span></span>
                 <span class="stat-label">Research Papers</span>
               </div>
               <div class="stat-item">
-                <span class="stat-value">1</span>
+                <span class="stat-value"><b data-count="1" style="font-weight:800;">1</b></span>
                 <span class="stat-label">Patent Under Filing</span>
               </div>
               <div class="stat-item">
-                <span class="stat-value">6<span>+</span></span>
+                <span class="stat-value"><b data-count="6" style="font-weight:800;">6</b><span>+</span></span>
                 <span class="stat-label">Shipped Client Sites</span>
               </div>
             </div>
 
             <div class="hero-cta-group">
-              <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-lime" aria-label="Download Official Resume PDF">
+              <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-lime" data-mag aria-label="Download Official Resume PDF">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 <span>Download Resume</span>
               </a>
-              <a href="#projects" class="btn-pill btn-outline-purple">
+              <a href="#projects" class="btn-pill btn-outline-purple" data-mag>
                 <span>View Projects</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
-              <a href="#research" class="btn-pill btn-secondary">Read Research</a>
+              <a href="#research" class="btn-pill btn-secondary" data-mag>Read Research</a>
             </div>
 
             <!-- Social Links -->
@@ -248,7 +249,17 @@
             <p>Full-stack developer and Chief Technology Officer at Mitram Solutions who architects and delivers real-world web platforms end-to-end. From community mandal platforms like Mumbai Central Cha Raja and Sahyadri Krida Mandal to terminal-native ASCII/Braille visual synthesizers.</p>
           </div>
 
-          <div class="bento-card bento-col-4 reveal-init">
+          <div class="bento-card bento-col-4 reveal-init" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="bento-icon-wrapper" style="color: var(--lime); border-color: rgba(196, 240, 0, 0.45); background: rgba(196, 240, 0, 0.12);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div>
+              <div class="live-clock" id="clock" aria-label="Current time in Mumbai">--:--<small>IST</small></div>
+              <p class="font-hand" style="font-size: 1.25rem; color: var(--cyan);">Mumbai, Maharashtra, India</p>
+            </div>
+          </div>
+
+          <div class="bento-card bento-col-6 reveal-init">
             <div class="bento-icon-wrapper" style="color: var(--cyan); border-color: rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.14);">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12h20"></path><path d="M20 12v8H4v-8"></path><path d="m4 4 16 0"></path><path d="M12 2v20"></path></svg>
             </div>
@@ -256,7 +267,7 @@
             <p>Author of 8+ research papers spanning emotionally adaptive conversational AI (Inderscience accepted), quantum digital signatures (Q-Sentinel), PQC/QKD, and real-time ASL recognition.</p>
           </div>
 
-          <div class="bento-card bento-col-4 reveal-init">
+          <div class="bento-card bento-col-6 reveal-init">
             <div class="bento-icon-wrapper" style="color: var(--coral); border-color: rgba(255, 107, 74, 0.45); background: rgba(255, 107, 74, 0.14);">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             </div>
@@ -264,7 +275,7 @@
             <p>DeepCytes Cyber Labs (UK) Fellow, Cisco Certified, and AICTE Ethical Hacking intern. Experienced in TCP network scanning, Katapayadi cryptography, and threshold-based offline vaults.</p>
           </div>
 
-          <div class="bento-card bento-col-4 reveal-init">
+          <div class="bento-card bento-col-6 reveal-init">
             <div class="bento-icon-wrapper" style="color: var(--yellow); border-color: rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.14);">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
             </div>
@@ -272,7 +283,7 @@
             <p>9.845/10.00 CGPA at SAKEC with back-to-back 10.00 SGPA in Semesters III & IV. Global Rank 1 in the Heartfulness Essay Event 2025 and District Taekwondo Gold Medalist.</p>
           </div>
 
-          <div class="bento-card bento-col-4 reveal-init">
+          <div class="bento-card bento-col-6 reveal-init">
             <div class="bento-icon-wrapper" style="color: var(--pink); border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.14);">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </div>
@@ -309,6 +320,13 @@
           </p>
         </div>
 
+        <!-- Filter Chips for Submitted / With Editor Papers -->
+        <div class="filter-chips reveal-init" role="group" aria-label="Filter papers by status">
+          <button class="filter-chip" type="button" data-f="all" aria-pressed="true">All Papers (7)</button>
+          <button class="filter-chip" type="button" data-f="Submitted" aria-pressed="false">Submitted (1)</button>
+          <button class="filter-chip" type="button" data-f="With Editor" aria-pressed="false">With Editor (6)</button>
+        </div>
+
         <!-- Submitted / With Editor Papers -->
         <div class="papers-table-container reveal-init">
           <div class="paper-row" style="background: rgba(255,255,255,0.03); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">
@@ -318,49 +336,49 @@
             <div>Status</div>
           </div>
 
-          <div class="paper-row">
+          <div class="paper-row" data-st="Submitted">
             <div class="paper-index">RP-01</div>
             <div class="paper-name">Internet of Things and Machine Learning in Smart Agriculture: A Comparative Review of Applications, Architectures and Evaluation Practices</div>
             <div class="paper-journal">International Conference on Multidisciplinary Research, Innovation & Sustainability – 2027</div>
             <div><span class="paper-status-tag">Submitted</span></div>
           </div>
 
-          <div class="paper-row">
+          <div class="paper-row" data-st="With Editor">
             <div class="paper-index">RP-02</div>
             <div class="paper-name">Q-Sentinel: A Deterministic Quantum-Statistical Framework for Threat Detection in Teleportation-Based Quantum Digital Signatures</div>
             <div class="paper-journal">International Journal of Innovative Computing and Applications</div>
             <div><span class="paper-status-tag">With Editor</span></div>
           </div>
 
-          <div class="paper-row">
+          <div class="paper-row" data-st="With Editor">
             <div class="paper-index">RP-03</div>
             <div class="paper-name">From Computational to Physical Security: An Experimental Study of Post-Quantum Cryptography and Quantum Key Distribution</div>
             <div class="paper-journal">International Journal of Applied Cryptography</div>
             <div><span class="paper-status-tag">With Editor</span></div>
           </div>
 
-          <div class="paper-row">
+          <div class="paper-row" data-st="With Editor">
             <div class="paper-index">RP-04</div>
             <div class="paper-name">A Unified Framework for Evaluating Document Compression Formats Across OCR Fidelity, Steganographic Integrity, and Archival Efficiency</div>
             <div class="paper-journal">IJDAR, Springer</div>
             <div><span class="paper-status-tag">With Editor</span></div>
           </div>
 
-          <div class="paper-row">
+          <div class="paper-row" data-st="With Editor">
             <div class="paper-index">RP-05</div>
             <div class="paper-name">Real-Time Sign Language Prediction Using Transfer Learning and Hand Landmark-Guided ROI Extraction</div>
             <div class="paper-journal">Signal, Image and Video Processing, Springer</div>
             <div><span class="paper-status-tag">With Editor</span></div>
           </div>
 
-          <div class="paper-row">
+          <div class="paper-row" data-st="With Editor">
             <div class="paper-index">RP-06</div>
             <div class="paper-name">Design and Experimental Evaluation of an Offline Password Vault with Threshold-Based Cryptographic Recovery</div>
             <div class="paper-journal">International Journal of Information and Computer Security, Inderscience</div>
             <div><span class="paper-status-tag">With Editor</span></div>
           </div>
 
-          <div class="paper-row">
+          <div class="paper-row" data-st="With Editor">
             <div class="paper-index">RP-07</div>
             <div class="paper-name">A Unified Framework for Systematic Testing of Blockchain-Based Applications: Test Strategies and Empirical Validation</div>
             <div class="paper-journal">Empirical Software Engineering, Springer</div>
@@ -636,11 +654,19 @@
           <p class="section-subtitle">AI voice systems, multi-agent contract analyzers, cryptographic platforms, and terminal visual synthesizers.</p>
         </div>
 
+        <div class="filter-chips reveal-init" role="group" aria-label="Filter projects by category">
+          <button class="filter-chip" type="button" data-pf="all" aria-pressed="true">All (6)</button>
+          <button class="filter-chip" type="button" data-pf="ai" aria-pressed="false">AI &amp; ML</button>
+          <button class="filter-chip" type="button" data-pf="security" aria-pressed="false">Security</button>
+          <button class="filter-chip" type="button" data-pf="systems" aria-pressed="false">Systems</button>
+          <button class="filter-chip" type="button" data-pf="creative" aria-pressed="false">Creative</button>
+        </div>
+
         <div class="projects-grid">
           <!-- 1. MemoryBridge -->
-          <div class="project-card reveal-init">
+          <div class="project-card reveal-init" data-cat="ai">
             <div class="project-visual">
-              <img src="assets/images/voice-chat.png" alt="MemoryBridge - Emotionally Adaptive AI" loading="lazy">
+              <img src="assets/images/voice-chat.webp" alt="MemoryBridge - Emotionally Adaptive AI" loading="lazy">
               <div class="project-badges">
                 <span class="badge-tag" style="background: var(--lime); color: #0b0c10; border-color: var(--lime);">Research Paper Accepted</span>
               </div>
@@ -673,9 +699,9 @@
           </div>
 
           <!-- 2. LawLens-X -->
-          <div class="project-card reveal-init">
+          <div class="project-card reveal-init" data-cat="ai">
             <div class="project-visual">
-              <img src="assets/images/opengraph.jpg" alt="LawLens-X Multi-Agent Contract Risk Analysis" loading="lazy">
+              <img src="assets/images/lawlens-x.webp" alt="LawLens-X Multi-Agent Contract Risk Analysis" loading="lazy">
               <div class="project-badges">
                 <span class="badge-tag" style="background: var(--yellow); color: #0b0c10; border-color: var(--yellow);">Neural Nexus Hackathon</span>
               </div>
@@ -705,9 +731,9 @@
           </div>
 
           <!-- 3. HealthCrypt Nexus -->
-          <div class="project-card reveal-init">
+          <div class="project-card reveal-init" data-cat="security systems">
             <div class="project-visual">
-              <img src="assets/images/port-scan.png" alt="HealthCrypt Nexus - Patent Project" loading="lazy">
+              <img src="assets/images/port-scan.webp" alt="HealthCrypt Nexus - Patent Project" loading="lazy">
               <div class="project-badges">
                 <span class="badge-tag" style="background: var(--purple); color: #fff; border-color: var(--purple);">Patent Project</span>
               </div>
@@ -740,9 +766,9 @@
           </div>
 
           <!-- 4. ASL Recognition System -->
-          <div class="project-card reveal-init">
+          <div class="project-card reveal-init" data-cat="ai">
             <div class="project-visual">
-              <img src="assets/images/asl-recognition.png" alt="ASL Recognition System" loading="lazy">
+              <img src="assets/images/asl-recognition.webp" alt="ASL Recognition System" loading="lazy">
               <div class="project-badges">
                 <span class="badge-tag" style="background: var(--cyan); color: #0b0c10; border-color: var(--cyan);">Research Foundation</span>
               </div>
@@ -773,9 +799,9 @@
           </div>
 
           <!-- 5. NeonGlyph -->
-          <div class="project-card reveal-init">
+          <div class="project-card reveal-init" data-cat="creative systems">
             <div class="project-visual">
-              <img src="assets/images/neon-glyph.png" alt="NeonGlyph - Terminal Visual Synthesizer" loading="lazy">
+              <img src="assets/images/neon-glyph.webp" alt="NeonGlyph - Terminal Visual Synthesizer" loading="lazy">
               <div class="project-badges">
                 <span class="badge-tag" style="background: var(--coral); color: #fff; border-color: var(--coral);">Terminal Synthesizer</span>
               </div>
@@ -807,9 +833,9 @@
           </div>
 
           <!-- 6. IntelliCare -->
-          <div class="project-card reveal-init">
+          <div class="project-card reveal-init" data-cat="systems">
             <div class="project-visual">
-              <img src="assets/images/intelli-care.png" alt="IntelliCare - Smart Hospital Information System" loading="lazy">
+              <img src="assets/images/intelli-care.webp" alt="IntelliCare - Smart Hospital Information System" loading="lazy">
               <div class="project-badges">
                 <span class="badge-tag">Smart Hospital System</span>
               </div>
@@ -1253,15 +1279,18 @@
             </p>
 
             <div class="contact-channel-list">
-              <a href="mailto:prem.baraskar24@sakec.ac.in" class="contact-item">
-                <div class="contact-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">DIRECT EMAIL</div>
-                  <div style="font-weight: 700;">prem.baraskar24@sakec.ac.in</div>
-                </div>
-              </a>
+              <div class="contact-item" style="justify-content: space-between; flex-wrap: wrap;">
+                <a href="mailto:prem.baraskar24@sakec.ac.in" style="display:flex; align-items:center; gap:1rem; text-decoration:none; color:inherit;">
+                  <div class="contact-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div>
+                    <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">DIRECT EMAIL</div>
+                    <div style="font-weight: 700;">prem.baraskar24@sakec.ac.in</div>
+                  </div>
+                </a>
+                <button type="button" class="copy-btn" data-copy="prem.baraskar24@sakec.ac.in" aria-label="Copy email address">Copy Email</button>
+              </div>
 
               <a href="tel:+918692070513" class="contact-item">
                 <div class="contact-icon-box">
@@ -1334,6 +1363,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="js/script.js"></script>

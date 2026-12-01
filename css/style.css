@@ -44,6 +44,9 @@
   --transition-bounce: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: all 0.2s ease;
+
+  --mx: 50vw;
+  --my: 30vh;
 }
 
 *, *::before, *::after {
@@ -75,17 +78,35 @@ body {
     radial-gradient(circle at 85% 88%, rgba(196, 240, 0, 0.06) 0%, transparent 35%);
 }
 
-/* Subtle Sketchbook Dot Grid Texture */
+/* Pointer-revealed Sketchbook Dot Grid Texture */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.25;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  opacity: 0.45;
+  background-image: radial-gradient(rgba(196, 240, 0, 0.28) 1px, transparent 1.4px);
   background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000, rgba(0, 0, 0, 0.28) 70%);
+  mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000, rgba(0, 0, 0, 0.28) 70%);
 }
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--lime);
+  color: #0b0c10;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 1rem; }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
@@ -738,7 +759,128 @@ section {
 }
 
 .bento-col-8 { grid-column: span 8; }
+.bento-col-6 { grid-column: span 6; }
 .bento-col-4 { grid-column: span 4; }
+
+/* Pointer-following radial glow on interactive cards */
+.bento-card::after,
+.project-card::after,
+.presence-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(320px circle at var(--px, 50%) var(--py, 0%), rgba(196, 240, 0, 0.09), transparent 70%);
+}
+
+.bento-card:hover::after,
+.project-card:hover::after,
+.presence-card:hover::after {
+  opacity: 1;
+}
+
+.live-clock {
+  font-family: var(--font-brush);
+  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+  color: var(--lime);
+  line-height: 1;
+  margin: 0.35rem 0;
+}
+
+.live-clock small {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--cyan);
+  margin-left: 0.4rem;
+}
+
+/* Filter Chips (Research & Projects) */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-chip {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-bounce);
+}
+
+.filter-chip:hover {
+  border-color: var(--cyan);
+  color: var(--text-main);
+  transform: translateY(-2px);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0b0c10;
+  box-shadow: 0 4px 14px rgba(196, 240, 0, 0.25);
+}
+
+.paper-row[hidden],
+.project-card[hidden] {
+  display: none !important;
+}
+
+/* Toast & Copy Button */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(196, 240, 0, 0.12);
+  border: 1px solid rgba(196, 240, 0, 0.4);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.copy-btn:hover {
+  background: var(--lime);
+  color: #0b0c10;
+}
+
+#toast {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  background: var(--lime);
+  color: #0b0c10;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-full);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 250;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#toast.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 
 .bento-icon-wrapper {
   width: 48px;
@@ -1640,7 +1782,7 @@ section {
     width: 145px;
     height: 180px;
   }
-  .bento-col-8, .bento-col-4, .presence-col-4, .presence-col-6 {
+  .bento-col-8, .bento-col-6, .bento-col-4, .presence-col-4, .presence-col-6 {
     grid-column: span 12;
   }
   .writing-grid, .education-cards-grid, .certs-grid, .contact-box {
