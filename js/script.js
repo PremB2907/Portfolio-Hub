@@ -5,7 +5,7 @@
 
 const CONFIG = {
   COUNTER_WORKSPACE: "premb2907-portfolio-hub",
-  COUNTER_KEY: "visits"
+  COUNTER_KEY: "bandya"
 };
 
 const PROJECTS = {
