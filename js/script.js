@@ -1,232 +1,250 @@
 /**
- * PREM BARASKAR - CREATIVE PORTFOLIO INTERACTION ENGINE
- * Lightweight ES6+ Vanilla JavaScript — Zero dependencies
+ * PREM BARASKAR — PORTFOLIO INTERACTION ENGINE
+ * Vanilla ES6+ JavaScript • Zero external libraries or trackers
  */
 
 const CONFIG = {
-  LINKEDIN_URL: "https://www.linkedin.com/in/prem-baraskar-a155b2327/",
-  GITHUB_URL: "https://github.com/PremB2907",
-  INSTAGRAM_URL: "https://www.instagram.com/bandu_scribbles",
-  X_URL: "https://x.com/PremB2907",
-  YOUTUBE_URL: "https://www.youtube.com/@Khodkarbandya",
-  SUBSTACK_URL: "https://premb2907.substack.com/",
-  BLOGSPOT_URL: "https://banduscribblesreviews.blogspot.com/",
-  BOOK_INDIA_URL: "https://store.pothi.com/book/prem-sudesh-baraskar-after-all-we%E2%80%99re-here-only-once/",
-  BOOK_INTL_URL: "https://www.amazon.sg/After-were-here-Only-Once/dp/B0H6M52M8S",
-  EMAIL: "prem.baraskar24@sakec.ac.in",
-  PHONE: "+91-8692070513"
+  COUNTER_WORKSPACE: "premb2907-portfolio-hub",
+  COUNTER_KEY: "visits"
+};
+
+const PROJECTS = {
+  memorybridge: {
+    badge: "Research paper accepted (2026)",
+    title: "MemoryBridge",
+    sub: "Emotionally Adaptive AI · 2026",
+    img: "assets/images/voice-chat.webp",
+    width: 1200,
+    height: 654,
+    desc: "Research-grade voice interaction system combining LLMs, semantic memory, emotion detection, multilingual TTS and 3D avatar visualization; implements privacy-preserving local inference with Ollama.",
+    tags: ["Python", "Ollama", "FAISS", "Sentence Transformers", "Coqui XTTS v2", "DistilRoBERTa", "OpenGL"],
+    url: "https://github.com/PremB2907/voice_chat",
+    cta: "View repository ↗"
+  },
+  lawlens: {
+    badge: "Neural Nexus Hackathon",
+    title: "LawLens-X",
+    sub: "Multi-Agent Contract Risk Analysis · 2026",
+    img: "assets/images/lawlens-x.webp",
+    width: 1200,
+    height: 800,
+    desc: "Contract analysis system combining deterministic pattern detection with LLM reasoning; generates risk scores, negotiation suggestions and scenario simulations.",
+    tags: ["Python", "LLMs", "Multi-Agent AI", "NLP"],
+    url: "https://github.com/PremB2907",
+    cta: "GitHub profile ↗"
+  },
+  healthcrypt: {
+    badge: "Patent project",
+    title: "HealthCrypt Nexus",
+    sub: "Unified Hospital & Cryptographic Orchestration · 2026",
+    img: "assets/images/port-scan.webp",
+    width: 1200,
+    height: 654,
+    desc: "Unified hospital management, TCP network security scanning and Katapayadi cryptography under a single orchestration platform with RBAC and SHA-256 authentication.",
+    tags: ["Python", "Flask", "C", "MySQL", "TypeScript", "React", "Node.js"],
+    url: "https://github.com/PremB2907",
+    cta: "GitHub profile ↗"
+  },
+  asl: {
+    badge: "Research foundation",
+    title: "ASL Recognition System",
+    sub: "Real-Time Hand Landmark Vision · 2025–2026",
+    img: "assets/images/asl-recognition.webp",
+    width: 1200,
+    height: 654,
+    desc: "Real-time ASL A–Z recognition using CNN classification and MediaPipe hand tracking; experimental foundation for the Sign Language research paper.",
+    tags: ["Python", "TensorFlow", "Keras", "OpenCV", "MediaPipe"],
+    url: "https://github.com/PremB2907/ASL-recognition",
+    cta: "View repository ↗"
+  },
+  neonglyph: {
+    badge: "Creative systems",
+    title: "NeonGlyph",
+    sub: "Terminal Visual Synthesizer · 2026",
+    img: "assets/images/neon-glyph.webp",
+    width: 1200,
+    height: 654,
+    desc: "Terminal-native ASCII/Braille image and video renderer with glitch, decay and memory shaders; real-time webcam rendering and custom .nglyph session recording.",
+    tags: ["Python", "NumPy", "OpenCV", "Typer", "Rich", "Colorama"],
+    url: "https://github.com/PremB2907/NeonGlyph",
+    cta: "View repository ↗"
+  },
+  intellicare: {
+    badge: "Systems",
+    title: "IntelliCare",
+    sub: "Smart Hospital Information System · 2025",
+    img: "assets/images/intelli-care.webp",
+    width: 1200,
+    height: 654,
+    desc: "Hospital information system using priority queues, BFS and linked lists; scaled to Flask/MySQL with OPD/IPD allocation and operational dashboard.",
+    tags: ["C", "Python", "Flask", "MySQL", "HTML/CSS", "Bootstrap"],
+    url: "https://github.com/PremB2907",
+    cta: "GitHub profile ↗"
+  }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   initScrollProgress();
-  initPointerEffects();
-  initMagneticButtons();
+  initThemeToggle();
   initMobileNav();
   initScrollReveal();
   initActiveNavSpy();
-  initSmoothScroll();
+  initHeroVariableName();
   initMumbaiClock();
   initCountUpStats();
   initFilters();
+  initProjectDialog();
   initCopyEmail();
+  initVisitorCounter();
 });
 
-/**
- * 1. Scroll Progress Bar
- */
 function initScrollProgress() {
-  const progressBar = document.getElementById("scroll-progress");
-  if (!progressBar) return;
+  const bar = document.getElementById("scroll-progress");
+  if (!bar) return;
 
   let ticking = false;
   window.addEventListener("scroll", () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
-      progressBar.style.width = `${progress}%`;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = `${max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0}%`;
       ticking = false;
     });
   }, { passive: true });
 }
 
-/**
- * 2. Pointer Spotlight (dot-grid + ambient glow + card radial glow)
- */
-function initPointerEffects() {
-  if (window.matchMedia("(pointer: coarse)").matches) return;
-  const root = document.documentElement;
-  const glow = document.querySelector(".cursor-glow");
+function initThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
 
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let currentX = mouseX;
-  let currentY = mouseY;
-
-  window.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    root.style.setProperty("--mx", `${e.clientX}px`);
-    root.style.setProperty("--my", `${e.clientY}px`);
-  }, { passive: true });
-
-  if (glow) {
-    function renderGlow() {
-      currentX += (mouseX - currentX) * 0.14;
-      currentY += (mouseY - currentY) * 0.14;
-      glow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
-      requestAnimationFrame(renderGlow);
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Ignore storage errors in private browsing
     }
-    requestAnimationFrame(renderGlow);
-  }
-
-  document.querySelectorAll(".bento-card, .project-card, .presence-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--px", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--py", `${e.clientY - rect.top}px`);
-    }, { passive: true });
   });
 }
 
-/**
- * 3. Magnetic Buttons
- */
-function initMagneticButtons() {
-  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!fine || reduce) return;
-
-  document.querySelectorAll("[data-mag]").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - rect.left - rect.width / 2) * 0.12;
-      const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.transform = "";
-    });
-  });
-}
-
-/**
- * 4. Mobile Navigation Drawer (with Escape key support)
- */
 function initMobileNav() {
   const burger = document.querySelector(".nav-burger");
-  const overlay = document.querySelector(".mobile-nav-overlay");
-  const closeLinks = document.querySelectorAll(".mobile-nav-overlay a");
+  const sheet = document.getElementById("mobile-sheet");
+  const closeBtn = document.getElementById("mobile-close");
+  if (!burger || !sheet) return;
 
-  if (!burger || !overlay) return;
-
-  const setMenuState = (open) => {
-    overlay.classList.toggle("open", open);
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-    overlay.setAttribute("aria-hidden", open ? "false" : "true");
+  const setOpen = (open) => {
+    sheet.classList.toggle("open", open);
+    sheet.setAttribute("aria-hidden", String(!open));
+    burger.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
+    if (open && closeBtn) closeBtn.focus();
   };
 
-  burger.addEventListener("click", () => {
-    setMenuState(!overlay.classList.contains("open"));
-  });
+  burger.addEventListener("click", () => setOpen(true));
+  if (closeBtn) closeBtn.addEventListener("click", () => { setOpen(false); burger.focus(); });
 
-  closeLinks.forEach((link) => {
-    link.addEventListener("click", () => setMenuState(false));
+  sheet.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay.classList.contains("open")) {
-      setMenuState(false);
+    if (e.key === "Escape" && sheet.classList.contains("open")) {
+      setOpen(false);
       burger.focus();
     }
   });
 }
 
-/**
- * 5. IntersectionObserver Scroll Reveal
- */
 function initScrollReveal() {
-  const elements = document.querySelectorAll(".reveal-init");
+  const items = document.querySelectorAll(".reveal-init");
   if (!("IntersectionObserver" in window)) {
-    elements.forEach((el) => el.classList.add("reveal-visible"));
+    items.forEach((el) => el.classList.add("reveal-visible"));
     return;
   }
 
-  const observer = new IntersectionObserver((entries) => {
+  const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("reveal-visible");
-        observer.unobserve(entry.target);
+        io.unobserve(entry.target);
       }
     });
-  }, {
-    threshold: 0.1,
-    rootMargin: "0px 0px -30px 0px"
-  });
+  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
 
-  elements.forEach((el) => observer.observe(el));
+  items.forEach((el) => io.observe(el));
 }
 
-/**
- * 6. Active Navigation Scroll Spy
- */
 function initActiveNavSpy() {
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("main section[id]");
+  const links = document.querySelectorAll(".nav-link");
+  if (!sections.length || !links.length) return;
 
-  if (!sections.length || !navLinks.length) return;
-
-  window.addEventListener("scroll", () => {
-    let current = "";
-    const scrollY = window.pageYOffset;
-
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 150;
-      const sectionHeight = section.offsetHeight;
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-        current = section.getAttribute("id");
-      }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+      });
     });
+  }, { rootMargin: "-40% 0px -55% 0px" });
 
-    navLinks.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === `#${current}`) {
-        link.classList.add("active");
-      }
-    });
+  sections.forEach((sec) => io.observe(sec));
+}
+
+/**
+ * Pointer-reactive Fraunces variable-weight hero name.
+ * Disabled on touch devices and when prefers-reduced-motion is set.
+ */
+function initHeroVariableName() {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.getElementById("hero");
+  const letters = document.querySelectorAll(".hero-title .ch");
+  if (!fine || reduce || !hero || !letters.length) return;
+
+  const state = [...letters].map(() => 350);
+  let targetX = -9999;
+  let targetY = -9999;
+  let active = false;
+  let visible = true;
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+  }).observe(hero);
+
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    targetX = e.clientX;
+    targetY = e.clientY;
+    active = true;
   }, { passive: true });
+
+  document.addEventListener("pointerleave", () => { active = false; });
+
+  function tick() {
+    if (visible) {
+      const reach = Math.max(160, window.innerWidth * 0.12);
+      letters.forEach((el, i) => {
+        let targetWeight = 350;
+        if (active) {
+          const r = el.getBoundingClientRect();
+          const d = Math.hypot(targetX - (r.left + r.width / 2), (targetY - (r.top + r.height / 2)) * 0.6);
+          const k = Math.exp(-((d / reach) ** 2));
+          targetWeight = 350 + 420 * k;
+        }
+        state[i] += (targetWeight - state[i]) * 0.14;
+        el.style.fontVariationSettings = `"opsz" 144, "wght" ${state[i].toFixed(0)}, "SOFT" 100, "WONK" 0`;
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
-/**
- * 7. Smooth Scroll with Fixed Header Offset
- */
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      const targetId = this.getAttribute("href");
-      if (targetId === "#") return;
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        const headerOffset = 92;
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth"
-        });
-      }
-    });
-  });
-}
-
-/**
- * 8. Live Mumbai IST Clock
- */
 function initMumbaiClock() {
   const clock = document.getElementById("clock");
   if (!clock) return;
@@ -238,28 +256,23 @@ function initMumbaiClock() {
     hour12: false
   });
 
-  const tick = () => {
-    if (clock.firstChild) {
-      clock.firstChild.nodeValue = fmt.format(new Date());
-    }
+  const update = () => {
+    if (clock.firstChild) clock.firstChild.nodeValue = fmt.format(new Date());
   };
-  tick();
-  setInterval(tick, 5000);
+  update();
+  setInterval(update, 10000);
 }
 
-/**
- * 9. Count-Up Hero Stats
- */
 function initCountUpStats() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const targets = document.querySelectorAll("[data-count]");
   if (!targets.length || reduce) return;
 
-  const animateCount = (el) => {
+  const animate = (el) => {
     const end = parseFloat(el.dataset.count);
     const dec = parseInt(el.dataset.dec || "0", 10);
     const t0 = performance.now();
-    const dur = 1300;
+    const dur = 1100;
 
     const step = (now) => {
       const p = Math.min((now - t0) / dur, 1);
@@ -271,27 +284,23 @@ function initCountUpStats() {
   };
 
   if (!("IntersectionObserver" in window)) {
-    targets.forEach(animateCount);
+    targets.forEach(animate);
     return;
   }
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        animateCount(entry.target);
+        animate(entry.target);
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.4 });
 
   targets.forEach((el) => io.observe(el));
 }
 
-/**
- * 10. Research Paper & Project Filters
- */
 function initFilters() {
-  // Research paper status filter
   const paperButtons = document.querySelectorAll("[data-f]");
   const paperRows = document.querySelectorAll(".paper-row[data-st]");
 
@@ -305,9 +314,8 @@ function initFilters() {
     });
   });
 
-  // Project category filter
   const projButtons = document.querySelectorAll("[data-pf]");
-  const projCards = document.querySelectorAll(".project-card[data-cat]");
+  const projCards = document.querySelectorAll(".pin-card[data-cat]");
 
   projButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -321,13 +329,64 @@ function initFilters() {
   });
 }
 
-/**
- * 11. Copy Email with Toast Feedback
- */
+function initProjectDialog() {
+  const dialog = document.getElementById("project-dialog");
+  const closeBtn = document.getElementById("dialog-close");
+  if (!dialog || !dialog.showModal) return;
+
+  const badgeEl = document.getElementById("dialog-badge");
+  const titleEl = document.getElementById("dialog-title");
+  const subEl = document.getElementById("dialog-sub");
+  const imgEl = document.getElementById("dialog-img");
+  const descEl = document.getElementById("dialog-desc");
+  const tagsEl = document.getElementById("dialog-tags");
+  const linkEl = document.getElementById("dialog-link");
+
+  document.querySelectorAll("[data-project]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const data = PROJECTS[btn.dataset.project];
+      if (!data) return;
+
+      badgeEl.textContent = data.badge;
+      titleEl.textContent = data.title;
+      subEl.textContent = data.sub;
+      imgEl.src = data.img;
+      imgEl.width = data.width;
+      imgEl.height = data.height;
+      imgEl.alt = `${data.title} preview`;
+      descEl.textContent = data.desc;
+      tagsEl.innerHTML = "";
+      data.tags.forEach((t) => {
+        const span = document.createElement("span");
+        span.className = "tag-pill";
+        span.textContent = t;
+        tagsEl.appendChild(span);
+      });
+      linkEl.href = data.url;
+      linkEl.textContent = data.cta;
+
+      document.body.style.overflow = "hidden";
+      dialog.showModal();
+    });
+  });
+
+  const close = () => {
+    dialog.close();
+  };
+
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) close();
+  });
+  dialog.addEventListener("close", () => {
+    document.body.style.overflow = "";
+  });
+}
+
 function initCopyEmail() {
   const toast = document.getElementById("toast");
-  const copyButtons = document.querySelectorAll("[data-copy]");
-  if (!toast || !copyButtons.length) return;
+  const buttons = document.querySelectorAll("[data-copy]");
+  if (!toast || !buttons.length) return;
 
   let timer;
   const showToast = (msg) => {
@@ -337,17 +396,90 @@ function initCopyEmail() {
     timer = setTimeout(() => toast.classList.remove("on"), 2200);
   };
 
-  copyButtons.forEach((btn) => {
-    btn.addEventListener("click", async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
       const text = btn.dataset.copy;
       try {
         await navigator.clipboard.writeText(text);
-        showToast("Email copied to clipboard!");
+        showToast("Email copied");
       } catch {
         showToast(text);
       }
     });
   });
+}
+
+/**
+ * Visitor counter via counterapi.dev v2 REST API.
+ * Increments at most once per browser per day; skips increment on localhost/127.0.0.1.
+ * Fails silently and keeps counters hidden on error or 4s timeout.
+ */
+async function initVisitorCounter() {
+  const containers = [
+    document.getElementById("visitor-hero"),
+    document.getElementById("visitor-footer")
+  ].filter(Boolean);
+  if (!containers.length) return;
+
+  const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const today = new Date().toISOString().slice(0, 10);
+  let alreadyCountedToday = false;
+  try {
+    alreadyCountedToday = localStorage.getItem("pb_visit_date") === today;
+  } catch {
+    alreadyCountedToday = false;
+  }
+
+  const shouldIncrement = !isLocal && !alreadyCountedToday;
+  const baseUrl = `https://api.counterapi.dev/v2/${CONFIG.COUNTER_WORKSPACE}/${CONFIG.COUNTER_KEY}`;
+  const endpoint = shouldIncrement ? `${baseUrl}/up` : baseUrl;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+  try {
+    const res = await fetch(endpoint, { signal: controller.signal });
+    clearTimeout(timeoutId);
+    if (!res.ok) return;
+
+    const json = await res.json();
+    const rawCount = json?.data?.up_count ?? json?.data?.count ?? json?.count;
+    const count = Number(rawCount);
+    if (!Number.isFinite(count) || count < 0) return;
+
+    if (shouldIncrement) {
+      try {
+        localStorage.setItem("pb_visit_date", today);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    const fmt = new Intl.NumberFormat("en-IN");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    containers.forEach((box) => {
+      box.hidden = false;
+      const numEl = box.querySelector("[data-visitor-count]");
+      if (!numEl) return;
+
+      if (reduce) {
+        numEl.textContent = fmt.format(count);
+        return;
+      }
+
+      const t0 = performance.now();
+      const dur = 900;
+      const step = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        numEl.textContent = fmt.format(Math.round(count * ease));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  } catch {
+    clearTimeout(timeoutId);
+    // Keep counters hidden silently without logging errors
+  }
 }

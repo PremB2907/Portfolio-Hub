@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Official portfolio of Prem Baraskar – CTO at Mitram Solutions, AI/ML Researcher, Full-Stack Developer, Author, and Cybersecurity Specialist based in Mumbai, India.">
   <meta name="keywords" content="Prem Baraskar, Portfolio, AI ML Researcher, Full Stack Developer, Cybersecurity, Inderscience, Mitram Solutions, SAKEC, B.Tech IT">
   <meta name="author" content="Prem Baraskar">
+  <meta name="theme-color" content="#F7F4EF">
   <link rel="canonical" href="https://premb2907.github.io/Portfolio-Hub/">
 
   <!-- Open Graph / Facebook -->
@@ -24,24 +25,31 @@
 
   <title>Prem Baraskar | AI Researcher, CTO, Author & Developer</title>
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: Brush Display, Handwritten, Expressive Geometric, Clean Sans & Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Caveat:wght@500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <!-- Set theme before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 
-  <!-- Custom Stylesheet -->
+  <!-- Preload self-hosted variable fonts -->
+  <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
-  <!-- Scroll Progress Indicator -->
   <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Subtle Interactive Ambient Glow -->
-  <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- ==========================================================================
        NAVIGATION BAR
@@ -50,11 +58,10 @@
     <div class="nav-container">
       <a href="#hero" class="nav-logo" aria-label="Prem Baraskar Home">
         <span class="logo-badge">PB</span>
-        <span class="logo-name">PREM<span class="logo-dot">.</span></span>
+        <span>Prem Baraskar</span>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#hero" class="nav-link active">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#research" class="nav-link">Research</a></li>
         <li><a href="#writing" class="nav-link">Writing</a></li>
@@ -67,32 +74,40 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-lime" aria-label="Download Official Resume PDF">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-accent nav-resume-btn" aria-label="Download Official Resume PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span>Resume</span>
         </a>
-        <a href="#contact" class="btn-pill btn-outline-purple">Let's Talk</a>
-        <button class="nav-burger" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+
+        <button type="button" class="icon-btn nav-burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-sheet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-nav-overlay" aria-hidden="true">
+  <!-- Mobile Full-Screen Sheet Menu -->
+  <div class="mobile-nav-overlay" id="mobile-sheet" aria-hidden="true">
+    <button type="button" class="icon-btn mobile-nav-close" id="mobile-close" aria-label="Close navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
     <a href="#hero" class="mobile-nav-link">Home</a>
     <a href="#about" class="mobile-nav-link">About</a>
-    <a href="#research" class="mobile-nav-link">Research & Patent</a>
+    <a href="#research" class="mobile-nav-link">Research &amp; Patent</a>
     <a href="#writing" class="mobile-nav-link">Words Beyond Code</a>
-    <a href="#experience" class="mobile-nav-link">Experience & CTO</a>
+    <a href="#experience" class="mobile-nav-link">Experience &amp; CTO</a>
     <a href="#projects" class="mobile-nav-link">Projects</a>
     <a href="#academics" class="mobile-nav-link">Education</a>
     <a href="#skills" class="mobile-nav-link">Skills</a>
-    <a href="#awards" class="mobile-nav-link">Awards & Honors</a>
+    <a href="#awards" class="mobile-nav-link">Awards &amp; Honors</a>
     <a href="#presence" class="mobile-nav-link">Beyond the Code</a>
     <a href="#contact" class="mobile-nav-link">Contact</a>
-    <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-lime" style="margin-top: 0.5rem;">
+    <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-accent" style="margin-top: 1rem;">
       Download Resume (PDF)
     </a>
   </div>
@@ -102,194 +117,164 @@
          HERO SECTION
          ========================================================================== -->
     <section id="hero" class="hero">
-      <div class="hero-blob-purple" aria-hidden="true"></div>
-      <div class="hero-blob-cyan" aria-hidden="true"></div>
-
-      <!-- Floating Decorative Doodles -->
-      <svg class="doodle-float" style="top: 18%; right: 7%; opacity: 0.85;" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path d="M18 2L21.5 13.5L33 17L21.5 20.5L18 32L14.5 20.5L3 17L14.5 13.5L18 2Z" fill="#facc15"/>
-      </svg>
-      <svg class="doodle-float slow reverse" style="bottom: 15%; right: 24%; opacity: 0.75;" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M18 3L7 17H16L13 29L25 14H16L18 3Z" fill="#c4f000"/>
-      </svg>
-
       <div class="container">
         <div class="hero-layout">
-          <!-- Text Column -->
-          <div class="hero-content reveal-init">
-            <div class="hero-greeting-row">
-              <span class="hand-greeting">
-                Hey, I'm
-                <svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                  <path d="M2 4C8 4 12 12 22 14M22 14L17 9M22 14L16 17" stroke="#c4f000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <div class="hero-pill-status">
-                <span class="status-indicator"></span>
-                <span>Open to Research & Builds</span>
-              </div>
+          <div class="hero-meta-row">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Open to research &amp; builds</span>
             </div>
-
-            <h1 class="hero-title">
-              PREM BARASKAR
-              <svg class="hero-crown-doodle" width="42" height="32" viewBox="0 0 42 32" fill="none" aria-hidden="true">
-                <path d="M4 26L2 8L13 17L21 4L29 17L40 8L38 26H4Z" stroke="#c4f000" stroke-width="2.8" stroke-linejoin="round"/>
-                <path d="M6 30H36" stroke="#c4f000" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </h1>
-
-            <!-- Hand-drawn Lime Brush Underline -->
-            <svg class="hero-brush-underline" viewBox="0 0 460 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M4 11C120 4 310 3 454 9" stroke="#c4f000" stroke-width="7" stroke-linecap="round"/>
-              <path d="M18 15C145 10 300 9 420 13" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
-            </svg>
-
-            <p class="hero-roles">
-              <strong>Information Technology Student</strong> <span class="role-sep">•</span>
-              <strong>AI/ML Researcher</strong> <span class="role-sep">•</span>
-              <strong>Full-Stack Developer</strong> <span class="role-sep">•</span>
-              <strong>Cybersecurity Enthusiast</strong> <span class="role-sep">•</span>
-              <strong>Technology Leader</strong>.
-              <br>Based in Mumbai, Maharashtra, India — B.Tech IT @ SAKEC (May 2028).
-            </p>
-
-            <div class="hero-stats-row">
-              <div class="stat-item">
-                <span class="stat-value"><b data-count="9.845" data-dec="3" style="font-weight:800;">9.845</b><span>/10</span></span>
-                <span class="stat-label">B.Tech CGPA</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-value"><b data-count="8" style="font-weight:800;">8</b><span>+</span></span>
-                <span class="stat-label">Research Papers</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-value"><b data-count="1" style="font-weight:800;">1</b></span>
-                <span class="stat-label">Patent Under Filing</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-value"><b data-count="6" style="font-weight:800;">6</b><span>+</span></span>
-                <span class="stat-label">Shipped Client Sites</span>
-              </div>
-            </div>
-
-            <div class="hero-cta-group">
-              <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-lime" data-mag aria-label="Download Official Resume PDF">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Download Resume</span>
-              </a>
-              <a href="#projects" class="btn-pill btn-outline-purple" data-mag>
-                <span>View Projects</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
-              <a href="#research" class="btn-pill btn-secondary" data-mag>Read Research</a>
-            </div>
-
-            <!-- Social Links -->
-            <div class="hero-socials">
-              <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer" class="social-circle" title="LinkedIn – Professional Network" aria-label="LinkedIn – Professional Network">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </a>
-              <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="social-circle" title="GitHub – Open Source & Projects" aria-label="GitHub – Open Source & Projects">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              </a>
-              <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer" class="social-circle" title="Instagram – Public Content Creation (@bandu_scribbles)" aria-label="Instagram – Public Content Creation">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              </a>
-              <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer" class="social-circle" title="X – Thoughts & Updates (@PremB2907)" aria-label="X – Thoughts & Updates">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
-              </a>
-              <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer" class="social-circle" title="YouTube – Food & Recipes (@Khodkarbandya)" aria-label="YouTube – Food & Recipes">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-              </a>
-              <a href="mailto:prem.baraskar24@sakec.ac.in" class="social-circle" title="Email Prem Baraskar" aria-label="Send Email">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </a>
+            <div class="visitor-pill" id="visitor-hero" hidden>
+              <span>Visitors</span>
+              <strong data-visitor-count>0</strong>
             </div>
           </div>
 
-          <!-- Creative Passport-Style Profile Card -->
-          <div class="hero-passport-column reveal-init">
-            <div class="speech-bubble-doodle">LET'S BUILD<br>SOMETHING AWESOME!</div>
+          <h1 class="hero-title" aria-label="Prem Baraskar">
+            <span class="ln" aria-hidden="true"><span class="ch">P</span><span class="ch">r</span><span class="ch">e</span><span class="ch">m</span></span>
+            <span class="ln surname" aria-hidden="true"><span class="ch">B</span><span class="ch">a</span><span class="ch">r</span><span class="ch">a</span><span class="ch">s</span><span class="ch">k</span><span class="ch">a</span><span class="ch">r</span></span>
+          </h1>
+
+          <p class="hero-roles">
+            <strong>Information Technology Student</strong> ·
+            <strong>AI/ML Researcher</strong> ·
+            <strong>Full-Stack Developer</strong> ·
+            <strong>Cybersecurity Enthusiast</strong> ·
+            <strong>Technology Leader</strong>.
+            Based in Mumbai, Maharashtra, India — B.Tech IT at SAKEC (May 2028).
+          </p>
+
+          <figure class="hero-passport-column">
             <div class="passport-photo-card">
               <div class="passport-frame">
-                <img src="assets/images/pfp.png" alt="Prem Baraskar - AI Researcher and Chief Technology Officer" class="passport-img">
+                <img src="assets/images/pfp.png" width="170" height="210" alt="Prem Baraskar - AI Researcher and Chief Technology Officer" class="passport-img" decoding="async" fetchpriority="high">
               </div>
-              <div class="passport-meta">
+              <figcaption class="passport-meta">
                 <span class="passport-name">Prem Baraskar</span>
-                <span class="passport-sub">CTO • Researcher • Author</span>
-              </div>
+                <span class="passport-sub">CTO &amp; Researcher</span>
+              </figcaption>
             </div>
+          </figure>
+
+          <div class="hero-stats-row">
+            <div class="stat-item">
+              <span class="stat-value"><b data-count="9.845" data-dec="3" style="font-weight:400;">9.845</b><span>/10</span></span>
+              <span class="stat-label">B.Tech CGPA</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value"><b data-count="8" style="font-weight:400;">8</b><span>+</span></span>
+              <span class="stat-label">Research papers</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value"><b data-count="1" style="font-weight:400;">1</b></span>
+              <span class="stat-label">Patent under filing</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value"><b data-count="6" style="font-weight:400;">6</b><span>+</span></span>
+              <span class="stat-label">Shipped client sites</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-accent" aria-label="Download Official Resume PDF">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download Resume (PDF)</span>
+            </a>
+            <a href="#projects" class="btn-pill btn-soft">Explore projects</a>
+            <a href="#research" class="btn-pill btn-soft">Read research</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn – Professional Network">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub – Open Source &amp; Projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram – Public Content Creation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="X – Thoughts &amp; Updates">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              <span>X</span>
+            </a>
+            <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="YouTube – Food &amp; Recipes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              <span>YouTube</span>
+            </a>
+            <a href="mailto:prem.baraskar24@sakec.ac.in" class="social-pill" aria-label="Send Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>Email</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         ABOUT & CORE IDENTITY (BENTO GRID)
+         ABOUT SECTION
          ========================================================================== -->
-    <section id="about" class="about-section">
+    <section id="about">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Who is Prem?</div>
-          <h2 class="section-title">
-            ABOUT ME
-            <svg class="title-squiggle" width="70" height="16" viewBox="0 0 70 16" fill="none" aria-hidden="true">
-              <path d="M2 10C12 2 22 14 34 6C46 -2 56 14 68 6" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
-          </h2>
-          <p class="section-subtitle">A polymathic blend of AI research, post-quantum cryptography, rapid full-stack shipping, creative writing, and community leadership.</p>
+          <span class="section-pretitle">Identity &amp; philosophy</span>
+          <h2>Build it, test it, write it up.</h2>
+          <p class="section-subtitle">A blend of AI research, post-quantum cryptography, rapid full-stack shipping, creative writing, and community leadership.</p>
         </div>
 
         <div class="about-bento-grid">
-          <div class="bento-card bento-col-8 reveal-init">
-            <div class="bento-icon-wrapper">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          <article class="card tint-sage bento-col-8 reveal-init">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
             </div>
-            <h3>The Production Builder & CTO</h3>
+            <h3>The production builder &amp; CTO</h3>
             <p>Full-stack developer and Chief Technology Officer at Mitram Solutions who architects and delivers real-world web platforms end-to-end. From community mandal platforms like Mumbai Central Cha Raja and Sahyadri Krida Mandal to terminal-native ASCII/Braille visual synthesizers.</p>
-          </div>
+          </article>
 
-          <div class="bento-card bento-col-4 reveal-init" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div class="bento-icon-wrapper" style="color: var(--lime); border-color: rgba(196, 240, 0, 0.45); background: rgba(196, 240, 0, 0.12);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <article class="card bento-col-4 reveal-init" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             </div>
             <div>
               <div class="live-clock" id="clock" aria-label="Current time in Mumbai">--:--<small>IST</small></div>
-              <p class="font-hand" style="font-size: 1.25rem; color: var(--cyan);">Mumbai, Maharashtra, India</p>
+              <p class="small-note" style="margin-top:0.35rem;">Mumbai, Maharashtra, India</p>
             </div>
-          </div>
+          </article>
 
-          <div class="bento-card bento-col-6 reveal-init">
-            <div class="bento-icon-wrapper" style="color: var(--cyan); border-color: rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.14);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12h20"></path><path d="M20 12v8H4v-8"></path><path d="m4 4 16 0"></path><path d="M12 2v20"></path></svg>
+          <article class="card tint-lilac bento-col-6 reveal-init">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"></path><path d="M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.25h12.4A1.5 1.5 0 0 0 19.5 19L14 9.5V3"></path><path d="M7.5 15h9"></path></svg>
             </div>
-            <h3>The AI Researcher</h3>
+            <h3>The AI researcher</h3>
             <p>Author of 8+ research papers spanning emotionally adaptive conversational AI (Inderscience accepted), quantum digital signatures (Q-Sentinel), PQC/QKD, and real-time ASL recognition.</p>
-          </div>
+          </article>
 
-          <div class="bento-card bento-col-6 reveal-init">
-            <div class="bento-icon-wrapper" style="color: var(--coral); border-color: rgba(255, 107, 74, 0.45); background: rgba(255, 107, 74, 0.14);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <article class="card tint-sky bento-col-6 reveal-init">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             </div>
-            <h3>The Cyber Defender</h3>
+            <h3>The cyber defender</h3>
             <p>DeepCytes Cyber Labs (UK) Fellow, Cisco Certified, and AICTE Ethical Hacking intern. Experienced in TCP network scanning, Katapayadi cryptography, and threshold-based offline vaults.</p>
-          </div>
+          </article>
 
-          <div class="bento-card bento-col-6 reveal-init">
-            <div class="bento-icon-wrapper" style="color: var(--yellow); border-color: rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.14);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          <article class="card tint-butter bento-col-6 reveal-init">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
             </div>
-            <h3>Academic Excellence</h3>
-            <p>9.845/10.00 CGPA at SAKEC with back-to-back 10.00 SGPA in Semesters III & IV. Global Rank 1 in the Heartfulness Essay Event 2025 and District Taekwondo Gold Medalist.</p>
-          </div>
+            <h3>Academic excellence</h3>
+            <p>9.845/10.00 CGPA at SAKEC with back-to-back 10.00 SGPA in Semesters III &amp; IV. Global Rank 1 in the Heartfulness Essay Event 2025 and District Taekwondo Gold Medalist.</p>
+          </article>
 
-          <div class="bento-card bento-col-6 reveal-init">
-            <div class="bento-icon-wrapper" style="color: var(--pink); border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.14);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <article class="card tint-blush bento-col-6 reveal-init">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </div>
-            <h3>Author & Creator</h3>
-            <p>Published author of <em>"After all we’re here Only Once!?"</em>, columnist for SAKEC Bytes, Substack & Blogspot writer, creative @bandu_scribbles, and food creator @Khodkarbandya.</p>
-          </div>
+            <h3>Author &amp; creator</h3>
+            <p>Published author of <em>"After all we’re here Only Once!?"</em>, columnist for SAKEC Bytes, Substack &amp; Blogspot writer, creative @bandu_scribbles, and food creator @Khodkarbandya.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -297,185 +282,128 @@
     <!-- ==========================================================================
          RESEARCH & PUBLICATIONS
          ========================================================================== -->
-    <section id="research" class="research-section">
+    <section id="research">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Peer-Reviewed & Patented</div>
-          <h2 class="section-title">
-            RESEARCH & PUBLICATIONS
-            <svg class="title-squiggle" width="54" height="16" viewBox="0 0 54 16" fill="none" aria-hidden="true">
-              <path d="M2 12L12 3L22 12L32 3L42 12L52 3" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </h2>
+          <span class="section-pretitle">Peer-reviewed &amp; patented</span>
+          <h2>Research &amp; publications</h2>
           <p class="section-subtitle">Exploring emotionally adaptive AI, quantum digital signatures, post-quantum cryptography, and computer vision.</p>
         </div>
 
-        <!-- Accepted Paper -->
-        <div class="research-featured-box reveal-init">
-          <div class="featured-paper-tag">★ Accepted for Publication (2026)</div>
-          <h3 class="paper-title">MemoryBridge: An AI-Based Conversational System for Emotionally Adaptive Interaction with Deceased Loved Ones Using Personal Data Modalities</h3>
-          <div class="paper-venue">International Journal of Artificial Intelligence and Soft Computing, Inderscience</div>
-          <p class="paper-desc">
-            Research-grade voice and emotional interaction framework combining LLMs, semantic memory (FAISS & Sentence Transformers), emotion detection (DistilRoBERTa), multilingual TTS (Coqui XTTS v2), and OpenGL 3D avatar visualization with privacy-preserving local inference via Ollama.
-          </p>
-        </div>
+        <article class="card research-featured reveal-init">
+          <span class="badge-pill accent">Accepted for publication (2026)</span>
+          <h3>MemoryBridge: An AI-Based Conversational System for Emotionally Adaptive Interaction with Deceased Loved Ones Using Personal Data Modalities</h3>
+          <p class="paper-venue">International Journal of Artificial Intelligence and Soft Computing, Inderscience</p>
+          <p>Research-grade voice and emotional interaction framework combining LLMs, semantic memory (FAISS &amp; Sentence Transformers), emotion detection (DistilRoBERTa), multilingual TTS (Coqui XTTS v2), and OpenGL 3D avatar visualization with privacy-preserving local inference via Ollama.</p>
+        </article>
 
-        <!-- Filter Chips for Submitted / With Editor Papers -->
         <div class="filter-chips reveal-init" role="group" aria-label="Filter papers by status">
-          <button class="filter-chip" type="button" data-f="all" aria-pressed="true">All Papers (7)</button>
+          <button class="filter-chip" type="button" data-f="all" aria-pressed="true">All papers (7)</button>
           <button class="filter-chip" type="button" data-f="Submitted" aria-pressed="false">Submitted (1)</button>
-          <button class="filter-chip" type="button" data-f="With Editor" aria-pressed="false">With Editor (6)</button>
+          <button class="filter-chip" type="button" data-f="With Editor" aria-pressed="false">With editor (6)</button>
         </div>
 
-        <!-- Submitted / With Editor Papers -->
-        <div class="papers-table-container reveal-init">
-          <div class="paper-row" style="background: rgba(255,255,255,0.03); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">
-            <div class="paper-index">ID</div>
-            <div>Research Paper Title (2026)</div>
-            <div>Journal / Conference</div>
-            <div>Status</div>
-          </div>
-
+        <div class="papers-list reveal-init">
           <div class="paper-row" data-st="Submitted">
-            <div class="paper-index">RP-01</div>
-            <div class="paper-name">Internet of Things and Machine Learning in Smart Agriculture: A Comparative Review of Applications, Architectures and Evaluation Practices</div>
-            <div class="paper-journal">International Conference on Multidisciplinary Research, Innovation & Sustainability – 2027</div>
-            <div><span class="paper-status-tag">Submitted</span></div>
+            <span class="paper-id">RP-01</span>
+            <span class="paper-name">Internet of Things and Machine Learning in Smart Agriculture: A Comparative Review of Applications, Architectures and Evaluation Practices</span>
+            <span class="paper-journal">International Conference on Multidisciplinary Research, Innovation &amp; Sustainability – 2027</span>
+            <span class="badge-pill tint-butter">Submitted</span>
           </div>
-
           <div class="paper-row" data-st="With Editor">
-            <div class="paper-index">RP-02</div>
-            <div class="paper-name">Q-Sentinel: A Deterministic Quantum-Statistical Framework for Threat Detection in Teleportation-Based Quantum Digital Signatures</div>
-            <div class="paper-journal">International Journal of Innovative Computing and Applications</div>
-            <div><span class="paper-status-tag">With Editor</span></div>
+            <span class="paper-id">RP-02</span>
+            <span class="paper-name">Q-Sentinel: A Deterministic Quantum-Statistical Framework for Threat Detection in Teleportation-Based Quantum Digital Signatures</span>
+            <span class="paper-journal">International Journal of Innovative Computing and Applications</span>
+            <span class="badge-pill tint-lilac">With editor</span>
           </div>
-
           <div class="paper-row" data-st="With Editor">
-            <div class="paper-index">RP-03</div>
-            <div class="paper-name">From Computational to Physical Security: An Experimental Study of Post-Quantum Cryptography and Quantum Key Distribution</div>
-            <div class="paper-journal">International Journal of Applied Cryptography</div>
-            <div><span class="paper-status-tag">With Editor</span></div>
+            <span class="paper-id">RP-03</span>
+            <span class="paper-name">From Computational to Physical Security: An Experimental Study of Post-Quantum Cryptography and Quantum Key Distribution</span>
+            <span class="paper-journal">International Journal of Applied Cryptography</span>
+            <span class="badge-pill tint-lilac">With editor</span>
           </div>
-
           <div class="paper-row" data-st="With Editor">
-            <div class="paper-index">RP-04</div>
-            <div class="paper-name">A Unified Framework for Evaluating Document Compression Formats Across OCR Fidelity, Steganographic Integrity, and Archival Efficiency</div>
-            <div class="paper-journal">IJDAR, Springer</div>
-            <div><span class="paper-status-tag">With Editor</span></div>
+            <span class="paper-id">RP-04</span>
+            <span class="paper-name">A Unified Framework for Evaluating Document Compression Formats Across OCR Fidelity, Steganographic Integrity, and Archival Efficiency</span>
+            <span class="paper-journal">IJDAR, Springer</span>
+            <span class="badge-pill tint-lilac">With editor</span>
           </div>
-
           <div class="paper-row" data-st="With Editor">
-            <div class="paper-index">RP-05</div>
-            <div class="paper-name">Real-Time Sign Language Prediction Using Transfer Learning and Hand Landmark-Guided ROI Extraction</div>
-            <div class="paper-journal">Signal, Image and Video Processing, Springer</div>
-            <div><span class="paper-status-tag">With Editor</span></div>
+            <span class="paper-id">RP-05</span>
+            <span class="paper-name">Real-Time Sign Language Prediction Using Transfer Learning and Hand Landmark-Guided ROI Extraction</span>
+            <span class="paper-journal">Signal, Image and Video Processing, Springer</span>
+            <span class="badge-pill tint-lilac">With editor</span>
           </div>
-
           <div class="paper-row" data-st="With Editor">
-            <div class="paper-index">RP-06</div>
-            <div class="paper-name">Design and Experimental Evaluation of an Offline Password Vault with Threshold-Based Cryptographic Recovery</div>
-            <div class="paper-journal">International Journal of Information and Computer Security, Inderscience</div>
-            <div><span class="paper-status-tag">With Editor</span></div>
+            <span class="paper-id">RP-06</span>
+            <span class="paper-name">Design and Experimental Evaluation of an Offline Password Vault with Threshold-Based Cryptographic Recovery</span>
+            <span class="paper-journal">International Journal of Information and Computer Security, Inderscience</span>
+            <span class="badge-pill tint-lilac">With editor</span>
           </div>
-
           <div class="paper-row" data-st="With Editor">
-            <div class="paper-index">RP-07</div>
-            <div class="paper-name">A Unified Framework for Systematic Testing of Blockchain-Based Applications: Test Strategies and Empirical Validation</div>
-            <div class="paper-journal">Empirical Software Engineering, Springer</div>
-            <div><span class="paper-status-tag">With Editor</span></div>
+            <span class="paper-id">RP-07</span>
+            <span class="paper-name">A Unified Framework for Systematic Testing of Blockchain-Based Applications: Test Strategies and Empirical Validation</span>
+            <span class="paper-journal">Empirical Software Engineering, Springer</span>
+            <span class="badge-pill tint-lilac">With editor</span>
           </div>
         </div>
 
-        <!-- Patent Application -->
-        <div class="intellectual-grid">
-          <div class="intellectual-card reveal-init" style="border-color: rgba(168, 85, 247, 0.45);">
-            <div>
-              <span class="badge-tag" style="background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.4);">Patent Application – Under Filing (2026)</span>
-              <h3 class="font-brush" style="margin-top: 0.9rem; font-size: 1.4rem;">HealthCrypt Nexus</h3>
-              <p class="mono" style="font-size: 0.8rem; color: var(--lime); margin: 0.3rem 0 0.8rem 0;">Unified Hospital, Network Security & Cryptographic Orchestration Platform</p>
-              <p style="font-size: 0.92rem; color: var(--text-muted);">
-                Multi-domain platform integrating hospital management, TCP network security scanning, and Katapayadi cryptography. Prior Art Search Report prepared by <strong>Ideas2IPR</strong>.
-              </p>
-            </div>
-            <div class="mono" style="font-size: 0.75rem; color: var(--text-dim); margin-top: 1.2rem;">Filing Under Progress • 2026</div>
-          </div>
-        </div>
+        <article class="card tint-lilac reveal-init">
+          <span class="badge-pill">Patent application – under filing (2026)</span>
+          <h3 style="margin-top:0.85rem;">HealthCrypt Nexus</h3>
+          <p class="small-note" style="margin-bottom:0.6rem; color:var(--accent); font-weight:600;">Unified Hospital, Network Security &amp; Cryptographic Orchestration Platform</p>
+          <p>Multi-domain platform integrating hospital management, TCP network security scanning, and Katapayadi cryptography. Prior Art Search Report prepared by <strong>Ideas2IPR</strong>.</p>
+        </article>
       </div>
     </section>
 
     <!-- ==========================================================================
-         WORDS BEYOND CODE (BOOK PUBLICATION & BLOGGING PLATFORMS)
+         WORDS BEYOND CODE (BOOK PUBLICATION & BLOGGING)
          ========================================================================== -->
-    <section id="writing" class="writing-section">
+    <section id="writing">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Author, Essayist & Technical Columnist</div>
-          <h2 class="section-title">
-            WORDS BEYOND CODE
-            <svg class="title-squiggle" width="60" height="16" viewBox="0 0 60 16" fill="none" aria-hidden="true">
-              <path d="M2 11C18 3 40 3 58 10" stroke="#ff6b4a" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
-          </h2>
+          <span class="section-pretitle">Author, essayist &amp; columnist</span>
+          <h2>Words beyond code</h2>
           <p class="section-subtitle">Books, essays, reviews, and technical storytelling across print and digital publications.</p>
         </div>
 
         <div class="writing-grid">
-          <!-- Book Publication Card -->
-          <div class="book-showcase-card reveal-init">
+          <article class="card book-card reveal-init">
             <div>
-              <span class="badge-tag" style="background: rgba(255, 107, 74, 0.18); color: #fda4af; border-color: rgba(255, 107, 74, 0.45);">Book Publication • July 2026 • Pothi.com</span>
-              <h3 class="book-title-brush">After all we’re here Only Once!?</h3>
-              <p class="font-hand" style="font-size: 1.35rem; color: var(--lime); margin-bottom: 1rem;">by Prem Sudesh Baraskar</p>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.65;">
-                An introspective collection of essays and reflections exploring human finitude, purpose, technology, and existential curiosity. Available in India and internationally.
-              </p>
+              <span class="badge-pill">Book publication · July 2026 · Pothi.com</span>
+              <h3 class="book-title">After all we’re here Only Once!?</h3>
+              <p class="small-note" style="margin-bottom:0.85rem;">by Prem Sudesh Baraskar</p>
+              <p>An introspective collection of essays and reflections exploring human finitude, purpose, technology, and existential curiosity. Available in India and internationally.</p>
             </div>
-
-            <div class="book-buy-row">
-              <a href="https://store.pothi.com/book/prem-sudesh-baraskar-after-all-we%E2%80%99re-here-only-once/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-lime">
-                <span>Buy in India (Pothi.com)</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-              <a href="https://www.amazon.sg/After-were-here-Only-Once/dp/B0H6M52M8S" target="_blank" rel="noopener noreferrer" class="btn-pill btn-outline-purple">
-                <span>International (Amazon.sg)</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
+            <div class="book-actions">
+              <a href="https://store.pothi.com/book/prem-sudesh-baraskar-after-all-we%E2%80%99re-here-only-once/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-accent">Buy in India (Pothi.com)</a>
+              <a href="https://www.amazon.sg/After-were-here-Only-Once/dp/B0H6M52M8S" target="_blank" rel="noopener noreferrer" class="btn-pill btn-soft">International (Amazon.sg)</a>
             </div>
-          </div>
+          </article>
 
-          <!-- Blogging Platforms & SAKEC Bytes -->
           <div class="blogs-stack">
-            <a href="https://premb2907.substack.com/" target="_blank" rel="noopener noreferrer" class="blog-platform-card reveal-init">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                  <span class="badge-tag" style="background: rgba(255, 107, 74, 0.16); color: var(--coral); border-color: rgba(255, 107, 74, 0.4);">Substack Newsletter</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <h3 class="font-brush" style="font-size: 1.25rem;">Prem's Substack</h3>
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.35rem;">Long-form essays, reflections, and ideas at <strong>premb2907.substack.com</strong></p>
-              </div>
+            <a href="https://premb2907.substack.com/" target="_blank" rel="noopener noreferrer" class="card reveal-init">
+              <span class="badge-pill tint-blush">Substack newsletter</span>
+              <h3 style="margin-top:0.75rem;">Prem's Substack</h3>
+              <p class="small-note">Long-form essays, reflections, and ideas at premb2907.substack.com</p>
             </a>
 
-            <a href="https://banduscribblesreviews.blogspot.com/" target="_blank" rel="noopener noreferrer" class="blog-platform-card reveal-init">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                  <span class="badge-tag" style="background: rgba(34, 211, 238, 0.16); color: var(--cyan); border-color: rgba(34, 211, 238, 0.4);">Blogspot</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <h3 class="font-brush" style="font-size: 1.25rem;">Bandu Scribbles Reviews</h3>
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.35rem;">Reviews, critiques, and creative notes at <strong>banduscribblesreviews.blogspot.com</strong></p>
-              </div>
+            <a href="https://banduscribblesreviews.blogspot.com/" target="_blank" rel="noopener noreferrer" class="card reveal-init">
+              <span class="badge-pill tint-sky">Blogspot</span>
+              <h3 style="margin-top:0.75rem;">Bandu Scribbles Reviews</h3>
+              <p class="small-note">Reviews, critiques, and creative notes at banduscribblesreviews.blogspot.com</p>
             </a>
 
-            <div class="blog-platform-card reveal-init" style="cursor: default;">
-              <span class="badge-tag" style="background: rgba(196, 240, 0, 0.14); color: var(--lime); border-color: rgba(196, 240, 0, 0.4);">Technical Blogs – SAKEC Bytes (2025–2026)</span>
+            <article class="card tint-butter reveal-init">
+              <span class="badge-pill">Technical blogs · SAKEC Bytes (2025–2026)</span>
               <ul class="blog-list">
-                <li class="blog-item"><span class="blog-num">01</span> Biology’s Most Sacred Rule Is Getting a Rewrite</li>
-                <li class="blog-item"><span class="blog-num">02</span> When Code Learns to Dream: AI & Studio Ghibli</li>
-                <li class="blog-item"><span class="blog-num">03</span> The New Alchemy: AI & Yamanaka Factors</li>
-                <li class="blog-item"><span class="blog-num">04</span> KolibriOS: OS on a Floppy Disk</li>
+                <li><b>01</b><span>Biology’s Most Sacred Rule Is Getting a Rewrite</span></li>
+                <li><b>02</b><span>When Code Learns to Dream: AI &amp; Studio Ghibli</span></li>
+                <li><b>03</b><span>The New Alchemy: AI &amp; Yamanaka Factors</span></li>
+                <li><b>04</b><span>KolibriOS: OS on a Floppy Disk</span></li>
               </ul>
-            </div>
+            </article>
           </div>
         </div>
       </div>
@@ -484,173 +412,130 @@
     <!-- ==========================================================================
          PROFESSIONAL EXPERIENCE & CTO SPOTLIGHT
          ========================================================================== -->
-    <section id="experience" class="experience-section">
+    <section id="experience">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Leadership & Internships</div>
-          <h2 class="section-title">
-            PROFESSIONAL EXPERIENCE
-            <svg class="title-squiggle" width="50" height="16" viewBox="0 0 50 16" fill="none" aria-hidden="true">
-              <path d="M2 8C15 2 35 14 48 6" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
-          </h2>
+          <span class="section-pretitle">Leadership &amp; internships</span>
+          <h2>Professional experience</h2>
           <p class="section-subtitle">Shipping end-to-end production platforms for community organizations and contributing to premier research labs.</p>
         </div>
 
-        <!-- CTO Spotlight -->
-        <div class="cto-spotlight reveal-init">
-          <div class="cto-badge-row">
+        <article class="card cto-card reveal-init">
+          <div class="cto-header">
             <div>
-              <span class="badge-tag" style="background: rgba(59, 130, 246, 0.18); color: #93c5fd; border-color: rgba(59, 130, 246, 0.45);">Chief Technology Officer</span>
-              <h3 class="font-brush" style="font-size: 1.75rem; margin-top: 0.45rem;">Mitram Solutions</h3>
-              <p class="font-hand" style="font-size: 1.25rem; color: var(--lime);">2026 – Present • Mumbai | Web Design & Digital Growth for Mandals, Events, NGOs & Organisations</p>
+              <span class="badge-pill">Chief Technology Officer</span>
+              <h3 style="margin-top:0.75rem; font-size:1.4rem;">Mitram Solutions</h3>
+              <p class="small-note">2026 – Present · Mumbai · Web Design &amp; Digital Growth for Mandals, Events, NGOs &amp; Organisations</p>
             </div>
-            <div class="mono" style="font-size: 0.82rem; background: var(--lime); color: #0b0c10; font-weight: 700; padding: 0.45rem 0.95rem; border-radius: var(--radius-full);">
-              6 Client Websites Delivered End-to-End
-            </div>
+            <span class="badge-pill accent">6 client websites delivered</span>
           </div>
 
-          <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 900px; margin-bottom: 1.2rem;">
-            Lead technology and delivery of websites for community organisations — covering design, development, deployment, and hosting.
-          </p>
+          <p>Lead technology and delivery of websites for community organisations — covering design, development, deployment, and hosting.</p>
 
           <div class="clients-grid">
-            <a href="https://MumbaiCentralChaRaja.com" target="_blank" rel="noopener noreferrer" class="client-card">
-              <div class="client-top">
-                <span class="client-name">Mumbai Central Cha Raja</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </div>
-              <span class="client-url">MumbaiCentralChaRaja.com</span>
+            <a href="https://MumbaiCentralChaRaja.com" target="_blank" rel="noopener noreferrer" class="client-link">
+              <strong>Mumbai Central Cha Raja</strong>
+              <span>MumbaiCentralChaRaja.com</span>
             </a>
-
-            <a href="https://malabarhillcharaja.in" target="_blank" rel="noopener noreferrer" class="client-card">
-              <div class="client-top">
-                <span class="client-name">Malabar Hill Cha Raja</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </div>
-              <span class="client-url">malabarhillcharaja.in</span>
+            <a href="https://malabarhillcharaja.in" target="_blank" rel="noopener noreferrer" class="client-link">
+              <strong>Malabar Hill Cha Raja</strong>
+              <span>malabarhillcharaja.in</span>
             </a>
-
-            <a href="https://Sahyadrikridamandal.com" target="_blank" rel="noopener noreferrer" class="client-card">
-              <div class="client-top">
-                <span class="client-name">Sahyadri Krida Mandal</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </div>
-              <span class="client-url">Sahyadrikridamandal.com</span>
+            <a href="https://Sahyadrikridamandal.com" target="_blank" rel="noopener noreferrer" class="client-link">
+              <strong>Sahyadri Krida Mandal</strong>
+              <span>Sahyadrikridamandal.com</span>
             </a>
-
-            <a href="https://dagdichawlichiaaimauli.in" target="_blank" rel="noopener noreferrer" class="client-card">
-              <div class="client-top">
-                <span class="client-name">Dagdi Chawl Chi Aai Mauli</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </div>
-              <span class="client-url">dagdichawlichiaaimauli.in</span>
+            <a href="https://dagdichawlichiaaimauli.in" target="_blank" rel="noopener noreferrer" class="client-link">
+              <strong>Dagdi Chawl Chi Aai Mauli</strong>
+              <span>dagdichawlichiaaimauli.in</span>
             </a>
-
-            <a href="https://ambewadicha-raja.vercel.app" target="_blank" rel="noopener noreferrer" class="client-card">
-              <div class="client-top">
-                <span class="client-name">Ambewadicha Raja</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </div>
-              <span class="client-url">ambewadicha-raja.vercel.app</span>
+            <a href="https://ambewadicha-raja.vercel.app" target="_blank" rel="noopener noreferrer" class="client-link">
+              <strong>Ambewadicha Raja</strong>
+              <span>ambewadicha-raja.vercel.app</span>
             </a>
-
-            <a href="https://polished-lightslategray-mongoose-83.hostingersite.com" target="_blank" rel="noopener noreferrer" class="client-card">
-              <div class="client-top">
-                <span class="client-name">Ansh Thrifts</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </div>
-              <span class="client-url">polished-lightslategray-mongoose-83.hostingersite.com</span>
+            <a href="https://polished-lightslategray-mongoose-83.hostingersite.com" target="_blank" rel="noopener noreferrer" class="client-link">
+              <strong>Ansh Thrifts</strong>
+              <span>polished-lightslategray-mongoose-83.hostingersite.com</span>
             </a>
-
-            <a href="https://sankalp-sarthi-foundation.vercel.app" target="_blank" rel="noopener noreferrer" class="client-card" style="border-color: rgba(196, 240, 0, 0.45); background: rgba(196, 240, 0, 0.05);">
-              <div class="client-top">
-                <span class="client-name" style="color: var(--lime);">Sankalp Sarthi Foundation (Pro Bono)</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </div>
-              <span class="client-url" style="color: var(--lime);">sankalp-sarthi-foundation.vercel.app</span>
+            <a href="https://sankalp-sarthi-foundation.vercel.app" target="_blank" rel="noopener noreferrer" class="client-link">
+              <strong>Sankalp Sarthi Foundation (Pro Bono)</strong>
+              <span>sankalp-sarthi-foundation.vercel.app</span>
             </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Career Timeline -->
         <div class="timeline-stream">
-          <div class="timeline-entry reveal-init">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Speech Dataset Curator – SPIRE Lab</div>
-              <div class="timeline-period">March 2026 • Remote</div>
+          <article class="timeline-entry reveal-init">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-top">
+              <h3>Speech Dataset Curator – SPIRE Lab</h3>
+              <span class="small-note">March 2026 · Remote</span>
             </div>
-            <div class="timeline-company">Indian Institute of Science (IISc)</div>
-            <p class="timeline-desc">Curated 250 structured English speech sentences; coordinated recordings from 5 speakers with research-grade metadata validation.</p>
-          </div>
+            <div class="timeline-org">Indian Institute of Science (IISc)</div>
+            <p class="small-note">Curated 250 structured English speech sentences; coordinated recordings from 5 speakers with research-grade metadata validation.</p>
+          </article>
 
-          <div class="timeline-entry reveal-init">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Ethical Hacking – Virtual Internship</div>
-              <div class="timeline-period">January 2026 – March 2026 • Remote</div>
+          <article class="timeline-entry reveal-init">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-top">
+              <h3>Ethical Hacking – Virtual Internship</h3>
+              <span class="small-note">January 2026 – March 2026 · Remote</span>
             </div>
-            <div class="timeline-company">All India Council for Technical Education (AICTE)</div>
-            <p class="timeline-desc">Performed security assessments, penetration testing exercises, and vulnerability analysis on simulated environments.</p>
-          </div>
+            <div class="timeline-org">All India Council for Technical Education (AICTE)</div>
+            <p class="small-note">Performed security assessments, penetration testing exercises, and vulnerability analysis on simulated environments.</p>
+          </article>
 
-          <div class="timeline-entry reveal-init">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Cyber Analyst Fellowship Program</div>
-              <div class="timeline-period">July 2025 – December 2025 • Remote</div>
+          <article class="timeline-entry reveal-init">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-top">
+              <h3>Cyber Analyst Fellowship Program</h3>
+              <span class="small-note">July 2025 – December 2025 · Remote</span>
             </div>
-            <div class="timeline-company">DeepCytes Cyber Labs, UK</div>
-            <p class="timeline-desc">Conducted threat analysis, vulnerability assessments, and incident response studies with international teams.</p>
-          </div>
+            <div class="timeline-org">DeepCytes Cyber Labs, UK</div>
+            <p class="small-note">Conducted threat analysis, vulnerability assessments, and incident response studies with international teams.</p>
+          </article>
 
-          <div class="timeline-entry reveal-init">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Python Full Stack Developer Internship</div>
-              <div class="timeline-period">July 2025 – September 2025 • Remote</div>
+          <article class="timeline-entry reveal-init">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-top">
+              <h3>Python Full Stack Developer Internship</h3>
+              <span class="small-note">July 2025 – September 2025 · Remote</span>
             </div>
-            <div class="timeline-company">All India Council for Technical Education (AICTE)</div>
-            <p class="timeline-desc">Developed full-stack applications using Django, React, SQL, and RESTful APIs.</p>
-          </div>
+            <div class="timeline-org">All India Council for Technical Education (AICTE)</div>
+            <p class="small-note">Developed full-stack applications using Django, React, SQL, and RESTful APIs.</p>
+          </article>
 
-          <div class="timeline-entry reveal-init">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Cybersecurity Virtual Internship</div>
-              <div class="timeline-period">April 2025 – June 2025 • Remote</div>
+          <article class="timeline-entry reveal-init">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-top">
+              <h3>Cybersecurity Virtual Internship</h3>
+              <span class="small-note">April 2025 – June 2025 · Remote</span>
             </div>
-            <div class="timeline-company">Cisco Networking Academy & AICTE</div>
-            <p class="timeline-desc">Implemented network security topologies, firewalls, and packet-level traffic analysis.</p>
-          </div>
+            <div class="timeline-org">Cisco Networking Academy &amp; AICTE</div>
+            <p class="small-note">Implemented network security topologies, firewalls, and packet-level traffic analysis.</p>
+          </article>
 
-          <div class="timeline-entry reveal-init">
-            <div class="timeline-dot"></div>
-            <div class="timeline-header">
-              <div class="timeline-role">Data Science Master Internship</div>
-              <div class="timeline-period">January 2025 – March 2025 • Remote</div>
+          <article class="timeline-entry reveal-init">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-top">
+              <h3>Data Science Master Internship</h3>
+              <span class="small-note">January 2025 – March 2025 · Remote</span>
             </div>
-            <div class="timeline-company">All India Council for Technical Education (AICTE)</div>
-            <p class="timeline-desc">Built predictive ML pipelines and data workflows using scikit-learn, TensorFlow, and Pandas.</p>
-          </div>
+            <div class="timeline-org">All India Council for Technical Education (AICTE)</div>
+            <p class="small-note">Built predictive ML pipelines and data workflows using scikit-learn, TensorFlow, and Pandas.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         FEATURED PROJECTS SHOWCASE
+         PROJECTS PINTEREST MASONRY WALL
          ========================================================================== -->
-    <section id="projects" class="projects-section">
+    <section id="projects">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Built & Shipped</div>
-          <h2 class="section-title">
-            FEATURED PROJECTS
-            <svg class="title-squiggle" width="60" height="16" viewBox="0 0 60 16" fill="none" aria-hidden="true">
-              <path d="M3 10C15 3 25 14 38 6C47 1 53 8 58 5" stroke="#c4f000" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
-          </h2>
+          <span class="section-pretitle">Selected work</span>
+          <h2>Featured projects</h2>
           <p class="section-subtitle">AI voice systems, multi-agent contract analyzers, cryptographic platforms, and terminal visual synthesizers.</p>
         </div>
 
@@ -662,209 +547,174 @@
           <button class="filter-chip" type="button" data-pf="creative" aria-pressed="false">Creative</button>
         </div>
 
-        <div class="projects-grid">
+        <div class="masonry-wall">
           <!-- 1. MemoryBridge -->
-          <div class="project-card reveal-init" data-cat="ai">
-            <div class="project-visual">
-              <img src="assets/images/voice-chat.webp" alt="MemoryBridge - Emotionally Adaptive AI" loading="lazy">
-              <div class="project-badges">
-                <span class="badge-tag" style="background: var(--lime); color: #0b0c10; border-color: var(--lime);">Research Paper Accepted</span>
+          <article class="pin-card reveal-init" data-cat="ai">
+            <div class="pin-media">
+              <img src="assets/images/voice-chat.webp" width="1200" height="654" alt="MemoryBridge - Emotionally Adaptive AI" loading="lazy" decoding="async">
+              <span class="badge-pill accent pin-badge">Accepted (2026)</span>
+              <button type="button" class="pin-view-btn" data-project="memorybridge" aria-label="View MemoryBridge details">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
+            <div class="pin-body">
+              <div class="pin-title-row">
+                <h3>MemoryBridge</h3>
+                <span class="small-note">2026</span>
+              </div>
+              <p class="pin-sub">Emotionally Adaptive AI</p>
+              <p class="pin-desc">Research-grade voice interaction system combining LLMs, semantic memory, emotion detection, multilingual TTS and 3D avatar visualization with privacy-preserving local inference via Ollama.</p>
+              <div class="tag-row">
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">Ollama</span>
+                <span class="tag-pill">FAISS</span>
+                <span class="tag-pill">Coqui XTTS v2</span>
+              </div>
+              <div class="pin-actions">
+                <a href="https://github.com/PremB2907/voice_chat" target="_blank" rel="noopener noreferrer" class="pin-link">View repository ↗</a>
               </div>
             </div>
-            <div class="project-content">
-              <div>
-                <div class="project-header-row">
-                  <h3 class="project-title">MemoryBridge</h3>
-                  <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">2026</span>
-                </div>
-                <div class="project-subtitle">Emotionally Adaptive AI</div>
-                <p class="project-desc">Research-grade voice interaction system combining LLMs, semantic memory, emotion detection, multilingual TTS and 3D avatar visualization; implements privacy-preserving local inference with Ollama.</p>
-                <div class="project-tech-tags">
-                  <span class="tech-tag">Python</span>
-                  <span class="tech-tag">Ollama</span>
-                  <span class="tech-tag">FAISS</span>
-                  <span class="tech-tag">Sentence Transformers</span>
-                  <span class="tech-tag">Coqui XTTS v2</span>
-                  <span class="tech-tag">DistilRoBERTa</span>
-                  <span class="tech-tag">OpenGL</span>
-                </div>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/PremB2907/voice_chat" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <span>View Repository</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </a>
-              </div>
-            </div>
-          </div>
+          </article>
 
           <!-- 2. LawLens-X -->
-          <div class="project-card reveal-init" data-cat="ai">
-            <div class="project-visual">
-              <img src="assets/images/lawlens-x.webp" alt="LawLens-X Multi-Agent Contract Risk Analysis" loading="lazy">
-              <div class="project-badges">
-                <span class="badge-tag" style="background: var(--yellow); color: #0b0c10; border-color: var(--yellow);">Neural Nexus Hackathon</span>
+          <article class="pin-card reveal-init" data-cat="ai">
+            <div class="pin-media">
+              <img src="assets/images/lawlens-x.webp" width="1200" height="800" alt="LawLens-X Multi-Agent Contract Risk Analysis" loading="lazy" decoding="async">
+              <span class="badge-pill pin-badge">Hackathon</span>
+              <button type="button" class="pin-view-btn" data-project="lawlens" aria-label="View LawLens-X details">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
+            <div class="pin-body">
+              <div class="pin-title-row">
+                <h3>LawLens-X</h3>
+                <span class="small-note">2026</span>
+              </div>
+              <p class="pin-sub">Multi-Agent Contract Risk Analysis</p>
+              <p class="pin-desc">Contract analysis system combining deterministic pattern detection with LLM reasoning; generates risk scores, negotiation suggestions and scenario simulations.</p>
+              <div class="tag-row">
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">LLMs</span>
+                <span class="tag-pill">Multi-Agent AI</span>
+                <span class="tag-pill">NLP</span>
+              </div>
+              <div class="pin-actions">
+                <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="pin-link">GitHub profile ↗</a>
               </div>
             </div>
-            <div class="project-content">
-              <div>
-                <div class="project-header-row">
-                  <h3 class="project-title">LawLens-X</h3>
-                  <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">2026</span>
-                </div>
-                <div class="project-subtitle">Multi-Agent Contract Risk Analysis</div>
-                <p class="project-desc">Contract analysis system combining deterministic pattern detection with LLM reasoning; generates risk scores, negotiation suggestions and scenario simulations.</p>
-                <div class="project-tech-tags">
-                  <span class="tech-tag">Python</span>
-                  <span class="tech-tag">LLMs</span>
-                  <span class="tech-tag">Multi-Agent AI</span>
-                  <span class="tech-tag">NLP</span>
-                </div>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <span>GitHub Profile</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </a>
-              </div>
-            </div>
-          </div>
+          </article>
 
           <!-- 3. HealthCrypt Nexus -->
-          <div class="project-card reveal-init" data-cat="security systems">
-            <div class="project-visual">
-              <img src="assets/images/port-scan.webp" alt="HealthCrypt Nexus - Patent Project" loading="lazy">
-              <div class="project-badges">
-                <span class="badge-tag" style="background: var(--purple); color: #fff; border-color: var(--purple);">Patent Project</span>
+          <article class="pin-card reveal-init" data-cat="security systems">
+            <div class="pin-media">
+              <img src="assets/images/port-scan.webp" width="1200" height="654" alt="HealthCrypt Nexus - Patent Project" loading="lazy" decoding="async">
+              <span class="badge-pill pin-badge">Patent project</span>
+              <button type="button" class="pin-view-btn" data-project="healthcrypt" aria-label="View HealthCrypt Nexus details">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
+            <div class="pin-body">
+              <div class="pin-title-row">
+                <h3>HealthCrypt Nexus</h3>
+                <span class="small-note">2026</span>
+              </div>
+              <p class="pin-sub">Hospital &amp; Cryptographic Orchestration</p>
+              <p class="pin-desc">Unified hospital management, TCP network security scanning and Katapayadi cryptography under a single orchestration platform with RBAC and SHA-256 authentication.</p>
+              <div class="tag-row">
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">Flask</span>
+                <span class="tag-pill">C</span>
+                <span class="tag-pill">MySQL</span>
+              </div>
+              <div class="pin-actions">
+                <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="pin-link">GitHub profile ↗</a>
               </div>
             </div>
-            <div class="project-content">
-              <div>
-                <div class="project-header-row">
-                  <h3 class="project-title">HealthCrypt Nexus</h3>
-                  <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">2026</span>
-                </div>
-                <div class="project-subtitle">Hospital & Cryptographic Orchestration</div>
-                <p class="project-desc">Unified hospital management, TCP network security scanning and Katapayadi cryptography under a single orchestration platform with RBAC and SHA-256 authentication.</p>
-                <div class="project-tech-tags">
-                  <span class="tech-tag">Python</span>
-                  <span class="tech-tag">Flask</span>
-                  <span class="tech-tag">C</span>
-                  <span class="tech-tag">MySQL</span>
-                  <span class="tech-tag">TypeScript</span>
-                  <span class="tech-tag">React</span>
-                  <span class="tech-tag">Node.js</span>
-                </div>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <span>GitHub Profile</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </a>
-              </div>
-            </div>
-          </div>
+          </article>
 
           <!-- 4. ASL Recognition System -->
-          <div class="project-card reveal-init" data-cat="ai">
-            <div class="project-visual">
-              <img src="assets/images/asl-recognition.webp" alt="ASL Recognition System" loading="lazy">
-              <div class="project-badges">
-                <span class="badge-tag" style="background: var(--cyan); color: #0b0c10; border-color: var(--cyan);">Research Foundation</span>
+          <article class="pin-card reveal-init" data-cat="ai">
+            <div class="pin-media">
+              <img src="assets/images/asl-recognition.webp" width="1200" height="654" alt="ASL Recognition System" loading="lazy" decoding="async">
+              <span class="badge-pill pin-badge">Research</span>
+              <button type="button" class="pin-view-btn" data-project="asl" aria-label="View ASL Recognition System details">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
+            <div class="pin-body">
+              <div class="pin-title-row">
+                <h3>ASL Recognition System</h3>
+                <span class="small-note">2025–2026</span>
+              </div>
+              <p class="pin-sub">Real-Time Hand Landmark Vision</p>
+              <p class="pin-desc">Real-time ASL A–Z recognition using CNN classification and MediaPipe hand tracking; experimental foundation for the Sign Language research paper.</p>
+              <div class="tag-row">
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">TensorFlow</span>
+                <span class="tag-pill">OpenCV</span>
+                <span class="tag-pill">MediaPipe</span>
+              </div>
+              <div class="pin-actions">
+                <a href="https://github.com/PremB2907/ASL-recognition" target="_blank" rel="noopener noreferrer" class="pin-link">View repository ↗</a>
               </div>
             </div>
-            <div class="project-content">
-              <div>
-                <div class="project-header-row">
-                  <h3 class="project-title">ASL Recognition System</h3>
-                  <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">2025–2026</span>
-                </div>
-                <div class="project-subtitle">Real-Time Hand Landmark Vision</div>
-                <p class="project-desc">Real-time ASL A–Z recognition using CNN classification and MediaPipe hand tracking; experimental foundation for the Sign Language research paper.</p>
-                <div class="project-tech-tags">
-                  <span class="tech-tag">Python</span>
-                  <span class="tech-tag">TensorFlow</span>
-                  <span class="tech-tag">Keras</span>
-                  <span class="tech-tag">OpenCV</span>
-                  <span class="tech-tag">MediaPipe</span>
-                </div>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/PremB2907/ASL-recognition" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <span>View Repository</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </a>
-              </div>
-            </div>
-          </div>
+          </article>
 
           <!-- 5. NeonGlyph -->
-          <div class="project-card reveal-init" data-cat="creative systems">
-            <div class="project-visual">
-              <img src="assets/images/neon-glyph.webp" alt="NeonGlyph - Terminal Visual Synthesizer" loading="lazy">
-              <div class="project-badges">
-                <span class="badge-tag" style="background: var(--coral); color: #fff; border-color: var(--coral);">Terminal Synthesizer</span>
+          <article class="pin-card reveal-init" data-cat="creative systems">
+            <div class="pin-media">
+              <img src="assets/images/neon-glyph.webp" width="1200" height="654" alt="NeonGlyph - Terminal Visual Synthesizer" loading="lazy" decoding="async">
+              <span class="badge-pill pin-badge">Creative</span>
+              <button type="button" class="pin-view-btn" data-project="neonglyph" aria-label="View NeonGlyph details">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
+            <div class="pin-body">
+              <div class="pin-title-row">
+                <h3>NeonGlyph</h3>
+                <span class="small-note">2026</span>
+              </div>
+              <p class="pin-sub">Terminal Visual Synthesizer</p>
+              <p class="pin-desc">Terminal-native ASCII/Braille image and video renderer with glitch, decay and memory shaders; real-time webcam rendering and custom .nglyph session recording.</p>
+              <div class="tag-row">
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">NumPy</span>
+                <span class="tag-pill">OpenCV</span>
+                <span class="tag-pill">Rich</span>
+              </div>
+              <div class="pin-actions">
+                <a href="https://github.com/PremB2907/NeonGlyph" target="_blank" rel="noopener noreferrer" class="pin-link">View repository ↗</a>
               </div>
             </div>
-            <div class="project-content">
-              <div>
-                <div class="project-header-row">
-                  <h3 class="project-title">NeonGlyph</h3>
-                  <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">2026</span>
-                </div>
-                <div class="project-subtitle">Terminal Visual Synthesizer</div>
-                <p class="project-desc">Terminal-native ASCII/Braille image and video renderer with glitch, decay and memory shaders; real-time webcam rendering and custom .nglyph session recording.</p>
-                <div class="project-tech-tags">
-                  <span class="tech-tag">Python</span>
-                  <span class="tech-tag">NumPy</span>
-                  <span class="tech-tag">OpenCV</span>
-                  <span class="tech-tag">Typer</span>
-                  <span class="tech-tag">Rich</span>
-                  <span class="tech-tag">Colorama</span>
-                </div>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/PremB2907/NeonGlyph" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <span>View Repository</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </a>
-              </div>
-            </div>
-          </div>
+          </article>
 
           <!-- 6. IntelliCare -->
-          <div class="project-card reveal-init" data-cat="systems">
-            <div class="project-visual">
-              <img src="assets/images/intelli-care.webp" alt="IntelliCare - Smart Hospital Information System" loading="lazy">
-              <div class="project-badges">
-                <span class="badge-tag">Smart Hospital System</span>
+          <article class="pin-card reveal-init" data-cat="systems">
+            <div class="pin-media">
+              <img src="assets/images/intelli-care.webp" width="1200" height="654" alt="IntelliCare - Smart Hospital Information System" loading="lazy" decoding="async">
+              <span class="badge-pill pin-badge">Systems</span>
+              <button type="button" class="pin-view-btn" data-project="intellicare" aria-label="View IntelliCare details">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
+            <div class="pin-body">
+              <div class="pin-title-row">
+                <h3>IntelliCare</h3>
+                <span class="small-note">2025</span>
+              </div>
+              <p class="pin-sub">Smart Hospital Information System</p>
+              <p class="pin-desc">Hospital information system using priority queues, BFS and linked lists; scaled to Flask/MySQL with OPD/IPD allocation and operational dashboard.</p>
+              <div class="tag-row">
+                <span class="tag-pill">C</span>
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">Flask</span>
+                <span class="tag-pill">MySQL</span>
+              </div>
+              <div class="pin-actions">
+                <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="pin-link">GitHub profile ↗</a>
               </div>
             </div>
-            <div class="project-content">
-              <div>
-                <div class="project-header-row">
-                  <h3 class="project-title">IntelliCare</h3>
-                  <span class="mono" style="font-size: 0.78rem; color: var(--text-dim);">2025</span>
-                </div>
-                <div class="project-subtitle">Smart Hospital Information System</div>
-                <p class="project-desc">Hospital information system using priority queues, BFS and linked lists; scaled to Flask/MySQL with OPD/IPD allocation and operational dashboard.</p>
-                <div class="project-tech-tags">
-                  <span class="tech-tag">C</span>
-                  <span class="tech-tag">Python</span>
-                  <span class="tech-tag">Flask</span>
-                  <span class="tech-tag">MySQL</span>
-                  <span class="tech-tag">HTML/CSS</span>
-                  <span class="tech-tag">Bootstrap</span>
-                </div>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <span>GitHub Profile</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </a>
-              </div>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -872,49 +722,49 @@
     <!-- ==========================================================================
          EDUCATION & ACADEMICS
          ========================================================================== -->
-    <section id="academics" class="academics-section">
+    <section id="academics">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Scholastic Foundation</div>
-          <h2 class="section-title">EDUCATION</h2>
+          <span class="section-pretitle">Scholastic foundation</span>
+          <h2>Education</h2>
           <p class="section-subtitle">Consistent academic distinction across engineering, computer science, and schooling.</p>
         </div>
 
-        <div class="education-cards-grid">
-          <div class="edu-card featured-edu reveal-init">
+        <div class="grid-3">
+          <article class="card tint-butter reveal-init">
             <div>
-              <span class="badge-tag">B.Tech Information Technology</span>
-              <h3 class="font-brush" style="font-size: 1.35rem; margin-top: 0.85rem;">Shah And Anchor Kutchhi Engineering College</h3>
-              <p class="mono" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.3rem;">August 2024 – May 2028 • Mumbai</p>
-              <div class="edu-score-highlight">9.845 <span style="font-family: var(--font-sans); font-size: 0.95rem; color: var(--text-muted); font-weight: 500;">/ 10.00 CGPA</span></div>
+              <span class="badge-pill">B.Tech Information Technology</span>
+              <h3 style="margin-top:0.85rem;">Shah And Anchor Kutchhi Engineering College</h3>
+              <p class="small-note">August 2024 – May 2028 · Mumbai</p>
+              <div class="score-big">9.845 <span class="small-note">/ 10.00 CGPA</span></div>
             </div>
-            <div class="sem-scores-grid">
-              <div class="sem-item"><span>Sem I:</span> <span class="grade">9.83 SGPA</span></div>
-              <div class="sem-item"><span>Sem II:</span> <span class="grade">9.55 SGPA</span></div>
-              <div class="sem-item"><span>Sem III:</span> <span class="grade">10.00 SGPA</span></div>
-              <div class="sem-item"><span>Sem IV:</span> <span class="grade">10.00 SGPA</span></div>
+            <div class="sem-grid">
+              <div class="sem-chip"><span>Sem I</span><strong>9.83</strong></div>
+              <div class="sem-chip"><span>Sem II</span><strong>9.55</strong></div>
+              <div class="sem-chip"><span>Sem III</span><strong>10.00</strong></div>
+              <div class="sem-chip"><span>Sem IV</span><strong>10.00</strong></div>
             </div>
-          </div>
+          </article>
 
-          <div class="edu-card reveal-init">
+          <article class="card reveal-init">
             <div>
-              <span class="badge-tag" style="background: rgba(196, 240, 0, 0.14); color: var(--lime); border-color: rgba(196, 240, 0, 0.4);">HSC Computer Science</span>
-              <h3 class="font-brush" style="font-size: 1.3rem; margin-top: 0.85rem;">DG Ruparel College of Arts, Science and Commerce</h3>
-              <p class="mono" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.3rem;">June 2022 – May 2024 • Mumbai</p>
-              <div class="edu-score-highlight" style="color: var(--cyan);">90.50%</div>
+              <span class="badge-pill tint-sky">HSC Computer Science</span>
+              <h3 style="margin-top:0.85rem;">DG Ruparel College of Arts, Science and Commerce</h3>
+              <p class="small-note">June 2022 – May 2024 · Mumbai</p>
+              <div class="score-big">90.50%</div>
             </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted);">Computer Science specialization with strong foundations in algorithms and mathematics.</p>
-          </div>
+            <p class="small-note">Computer Science specialization with strong foundations in algorithms and mathematics.</p>
+          </article>
 
-          <div class="edu-card reveal-init">
+          <article class="card reveal-init">
             <div>
-              <span class="badge-tag" style="background: rgba(250, 204, 21, 0.14); color: var(--yellow); border-color: rgba(250, 204, 21, 0.4);">SSC Board</span>
-              <h3 class="font-brush" style="font-size: 1.3rem; margin-top: 0.85rem;">Don Bosco High School</h3>
-              <p class="mono" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.3rem;">June 2019 – May 2022 • Mumbai</p>
-              <div class="edu-score-highlight" style="color: var(--yellow);">95.60%</div>
+              <span class="badge-pill tint-sage">SSC Board</span>
+              <h3 style="margin-top:0.85rem;">Don Bosco High School</h3>
+              <p class="small-note">June 2019 – May 2022 · Mumbai</p>
+              <div class="score-big">95.60%</div>
             </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted);">Beatrice Memorial Award, Olympiad Rank 1, State Art Rank 1 & Taekwondo District Gold.</p>
-          </div>
+            <p class="small-note">Beatrice Memorial Award, Olympiad Rank 1, State Art Rank 1 &amp; Taekwondo District Gold.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -922,34 +772,34 @@
     <!-- ==========================================================================
          HACKATHONS & COMPETITIONS
          ========================================================================== -->
-    <section id="hackathons" class="hackathons-section">
+    <section id="hackathons">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Competitive Arena</div>
-          <h2 class="section-title">HACKATHONS & COMPETITIONS</h2>
+          <span class="section-pretitle">Competitive arena</span>
+          <h2>Hackathons &amp; competitions</h2>
         </div>
 
-        <div class="hackathon-grid">
-          <div class="hack-card reveal-init">
-            <span class="hack-rank-badge">Internal College Shortlist</span>
-            <h3 class="font-brush" style="font-size: 1.3rem;">Smart India Hackathon (SIH) 2024</h3>
-            <p class="font-hand" style="font-size: 1.2rem; color: var(--cyan); margin: 0.35rem 0 0.7rem 0;">Government of India, Ministry of Education</p>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">Shortlisted at the internal college level for national SIH participation.</p>
-          </div>
+        <div class="grid-3">
+          <article class="card tint-blush reveal-init">
+            <span class="badge-pill">Internal college shortlist</span>
+            <h3 style="margin-top:0.85rem;">Smart India Hackathon (SIH) 2024</h3>
+            <p class="small-note" style="color:var(--accent); font-weight:600; margin:0.3rem 0 0.6rem;">Government of India, Ministry of Education</p>
+            <p>Shortlisted at the internal college level for national SIH participation.</p>
+          </article>
 
-          <div class="hack-card reveal-init">
-            <span class="hack-rank-badge" style="background: rgba(196, 240, 0, 0.14); color: var(--lime); border-color: rgba(196, 240, 0, 0.4);">Top 55 Nationally</span>
-            <h3 class="font-brush" style="font-size: 1.3rem;">CodeFusion 2K26</h3>
-            <p class="font-hand" style="font-size: 1.2rem; color: var(--cyan); margin: 0.35rem 0 0.7rem 0;">National Hackathon by CodeVerse</p>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">Offline 36-hour finale at Echelon Institute of Technology, Faridabad.</p>
-          </div>
+          <article class="card tint-butter reveal-init">
+            <span class="badge-pill accent">Top 55 nationally</span>
+            <h3 style="margin-top:0.85rem;">CodeFusion 2K26</h3>
+            <p class="small-note" style="color:var(--accent); font-weight:600; margin:0.3rem 0 0.6rem;">National Hackathon by CodeVerse</p>
+            <p>Offline 36-hour finale at Echelon Institute of Technology, Faridabad.</p>
+          </article>
 
-          <div class="hack-card reveal-init">
-            <span class="hack-rank-badge" style="background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.4);">Physical Round Shortlist</span>
-            <h3 class="font-brush" style="font-size: 1.3rem;">AVISHKAAR Season 3 (2026)</h3>
-            <p class="font-hand" style="font-size: 1.2rem; color: var(--cyan); margin: 0.35rem 0 0.7rem 0;">National Level • EcoTech – Sustainability Platform</p>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">Shortlisted for Physical Round with a technology platform focused on sustainability and community engagement.</p>
-          </div>
+          <article class="card tint-lilac reveal-init">
+            <span class="badge-pill">Physical round shortlist</span>
+            <h3 style="margin-top:0.85rem;">AVISHKAAR Season 3 (2026)</h3>
+            <p class="small-note" style="color:var(--accent); font-weight:600; margin:0.3rem 0 0.6rem;">National Level · EcoTech – Sustainability Platform</p>
+            <p>Shortlisted for Physical Round with a technology platform focused on sustainability and community engagement.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -957,149 +807,140 @@
     <!-- ==========================================================================
          LEADERSHIP & VOLUNTEERING
          ========================================================================== -->
-    <section id="leadership" class="leadership-section">
+    <section id="leadership">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Community & Impact</div>
-          <h2 class="section-title">LEADERSHIP & VOLUNTEERING</h2>
+          <span class="section-pretitle">Community &amp; impact</span>
+          <h2>Leadership &amp; volunteering</h2>
         </div>
 
-        <div class="leadership-grid">
-          <div class="lead-card reveal-init">
+        <div class="grid-3">
+          <article class="card tint-sage reveal-init">
             <div>
-              <span class="badge-tag">June 2024 – Present</span>
-              <h3 class="font-brush" style="font-size: 1.25rem; margin-top: 0.8rem;">Head of Information Technology</h3>
-              <p class="font-hand" style="font-size: 1.25rem; color: var(--lime);">Sankalp Sarthi Foundation</p>
-              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.6rem;">Managed digital operations, technical initiatives, social media content, and technology support for educational outreach.</p>
+              <span class="badge-pill">June 2024 – Present</span>
+              <h3 style="margin-top:0.85rem;">Head of Information Technology</h3>
+              <p class="small-note" style="color:var(--accent); font-weight:600; margin:0.25rem 0 0.6rem;">Sankalp Sarthi Foundation</p>
+              <p>Managed digital operations, technical initiatives, social media content, and technology support for educational outreach.</p>
             </div>
-            <div style="margin-top: 1.1rem;">
-              <a href="https://sankalp-sarthi-foundation.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link-btn">sankalp-sarthi-foundation.vercel.app ↗</a>
+            <div style="margin-top:0.85rem;">
+              <a href="https://sankalp-sarthi-foundation.vercel.app" target="_blank" rel="noopener noreferrer" class="pin-link">sankalp-sarthi-foundation.vercel.app ↗</a>
             </div>
-          </div>
+          </article>
 
-          <div class="lead-card reveal-init">
-            <div>
-              <span class="badge-tag">October 2024 – Present</span>
-              <h3 class="font-brush" style="font-size: 1.25rem; margin-top: 0.8rem;">Class Representative</h3>
-              <p class="font-hand" style="font-size: 1.25rem; color: var(--cyan);">Shah And Anchor Kutchhi Engineering College</p>
-              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.6rem;">Represented 60+ students, coordinated academic communication with faculty, and supported technical workshops.</p>
-            </div>
-          </div>
+          <article class="card reveal-init">
+            <span class="badge-pill tint-sky">October 2024 – Present</span>
+            <h3 style="margin-top:0.85rem;">Class Representative</h3>
+            <p class="small-note" style="color:var(--accent); font-weight:600; margin:0.25rem 0 0.6rem;">Shah And Anchor Kutchhi Engineering College</p>
+            <p>Represented 60+ students, coordinated academic communication with faculty, and supported technical workshops.</p>
+          </article>
 
-          <div class="lead-card reveal-init">
-            <div>
-              <span class="badge-tag">November 2025</span>
-              <h3 class="font-brush" style="font-size: 1.25rem; margin-top: 0.8rem;">Student Volunteer</h3>
-              <p class="font-hand" style="font-size: 1.25rem; color: var(--coral);">Agastya International Foundation</p>
-              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.6rem;">Conducted STEM outreach sessions and hands-on educational activities for school students.</p>
-            </div>
-          </div>
+          <article class="card reveal-init">
+            <span class="badge-pill tint-butter">November 2025</span>
+            <h3 style="margin-top:0.85rem;">Student Volunteer</h3>
+            <p class="small-note" style="color:var(--accent); font-weight:600; margin:0.25rem 0 0.6rem;">Agastya International Foundation</p>
+            <p>Conducted STEM outreach sessions and hands-on educational activities for school students.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         HONORS & AWARDS
+         HONORS & AWARDS (BUTTER TINT)
          ========================================================================== -->
-    <section id="awards" class="awards-section">
+    <section id="awards">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Accolades & Milestones</div>
-          <h2 class="section-title">HONORS & AWARDS</h2>
+          <span class="section-pretitle">Accolades &amp; milestones</span>
+          <h2>Honors &amp; awards</h2>
         </div>
 
-        <div class="awards-grid">
-          <div class="award-category-card reveal-init">
-            <span class="badge-tag" style="background: rgba(250, 204, 21, 0.14); color: var(--yellow); border-color: rgba(250, 204, 21, 0.4);">Global & National</span>
-            <ul class="award-list">
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>Top-7 Nominee, Green Student Award 2026</strong> – Vanalok.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>Student Excellence Award 2026</strong> – ZSkillUp Education, Saksham Bharat & FTPO India.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>Global Rank 1</strong> – Heartfulness Essay Event 2025.</div></li>
+        <div class="grid-3">
+          <article class="card tint-butter reveal-init">
+            <span class="badge-pill">Global &amp; national</span>
+            <ul class="clean-list">
+              <li><strong>Top-7 Nominee, Green Student Award 2026</strong> – Vanalok.</li>
+              <li><strong>Student Excellence Award 2026</strong> – ZSkillUp Education, Saksham Bharat &amp; FTPO India.</li>
+              <li><strong>Global Rank 1</strong> – Heartfulness Essay Event 2025.</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="award-category-card reveal-init">
-            <span class="badge-tag">Degree College</span>
-            <ul class="award-list">
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>2nd Place</strong> – Marathi Poetry Writing Contest.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>2nd Place</strong> – Marathi Prose Writing Contest.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>2nd Place</strong> – Code In The Dark.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>1st Place</strong> – Quizzie Quest.</div></li>
+          <article class="card reveal-init">
+            <span class="badge-pill tint-blush">Degree college</span>
+            <ul class="clean-list">
+              <li><strong>2nd Place</strong> – Marathi Poetry Writing Contest.</li>
+              <li><strong>2nd Place</strong> – Marathi Prose Writing Contest.</li>
+              <li><strong>2nd Place</strong> – Code In The Dark.</li>
+              <li><strong>1st Place</strong> – Quizzie Quest.</li>
             </ul>
-          </div>
+          </article>
 
-          <div class="award-category-card reveal-init">
-            <span class="badge-tag" style="background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.4);">School & Junior College</span>
-            <ul class="award-list">
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>Beatrice Memorial Award</strong>.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>Mrs. Novella Misquitta Scholarship</strong> – Highest Marathi.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>Prof. Vijaylaxmi Parikh Award</strong> – Highest Hindi.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>Y.N. Bhatkande Scholarship</strong> & <strong>Green Champ Award</strong>.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>International Social Studies Olympiad Rank 1</strong> & <strong>Dr. Homi Bhabha Balvaidnyanik Exam</strong>.</div></li>
-              <li class="award-list-item"><span class="award-bullet">★</span><div><strong>State Level Art Rank 1</strong> & <strong>33rd Mumbai District Taekwondo Championship – Gold Medal</strong>.</div></li>
+          <article class="card reveal-init">
+            <span class="badge-pill tint-lilac">School &amp; junior college</span>
+            <ul class="clean-list">
+              <li><strong>Beatrice Memorial Award</strong>.</li>
+              <li><strong>Mrs. Novella Misquitta Scholarship</strong> – Highest Marathi.</li>
+              <li><strong>Prof. Vijaylaxmi Parikh Award</strong> – Highest Hindi.</li>
+              <li><strong>Y.N. Bhatkande Scholarship</strong> &amp; <strong>Green Champ Award</strong>.</li>
+              <li><strong>International Social Studies Olympiad Rank 1</strong> &amp; <strong>Dr. Homi Bhabha Balvaidnyanik Exam</strong>.</li>
+              <li><strong>State Level Art Rank 1</strong> &amp; <strong>33rd Mumbai District Taekwondo Championship – Gold Medal</strong>.</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         TECHNICAL SKILLS MATRIX
+         TECHNICAL SKILLS MATRIX (SKY TINT)
          ========================================================================== -->
-    <section id="skills" class="skills-section">
+    <section id="skills">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Toolkit & Stack</div>
-          <h2 class="section-title">
-            SKILLS
-            <svg class="title-squiggle" width="60" height="16" viewBox="0 0 60 16" fill="none" aria-hidden="true">
-              <path d="M2 8C14 14 26 2 38 8C48 13 54 4 58 7" stroke="#c4f000" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
-          </h2>
+          <span class="section-pretitle">Toolkit &amp; stack</span>
+          <h2>Technical skills</h2>
         </div>
 
-        <div class="skills-matrix-grid">
-          <div class="skill-category-card reveal-init">
-            <h3 class="font-brush" style="font-size: 1.2rem; color: var(--lime);">Programming Languages</h3>
+        <div class="grid-auto">
+          <article class="card tint-sky reveal-init">
+            <h3>Programming languages</h3>
             <div class="skill-pills-wrap">
               <span class="skill-pill">Python</span><span class="skill-pill">C</span><span class="skill-pill">C++</span><span class="skill-pill">Java</span><span class="skill-pill">PHP</span><span class="skill-pill">SQL</span><span class="skill-pill">HTML/CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">TypeScript</span>
             </div>
-          </div>
+          </article>
 
-          <div class="skill-category-card reveal-init">
-            <h3 class="font-brush" style="font-size: 1.2rem; color: var(--violet);">AI / ML</h3>
+          <article class="card tint-lilac reveal-init">
+            <h3>AI / ML</h3>
             <div class="skill-pills-wrap">
               <span class="skill-pill">TensorFlow</span><span class="skill-pill">Keras</span><span class="skill-pill">scikit-learn</span><span class="skill-pill">NumPy</span><span class="skill-pill">Pandas</span><span class="skill-pill">OpenCV</span><span class="skill-pill">MediaPipe</span><span class="skill-pill">FAISS</span><span class="skill-pill">Ollama</span>
             </div>
-          </div>
+          </article>
 
-          <div class="skill-category-card reveal-init">
-            <h3 class="font-brush" style="font-size: 1.2rem; color: var(--cyan);">Web / Backend</h3>
+          <article class="card tint-sage reveal-init">
+            <h3>Web / Backend</h3>
             <div class="skill-pills-wrap">
               <span class="skill-pill">React</span><span class="skill-pill">Node.js</span><span class="skill-pill">Express.js</span><span class="skill-pill">Django</span><span class="skill-pill">Flask</span><span class="skill-pill">Vite</span><span class="skill-pill">REST APIs</span><span class="skill-pill">Bootstrap</span><span class="skill-pill">Tailwind CSS</span>
             </div>
-          </div>
+          </article>
 
-          <div class="skill-category-card reveal-init">
-            <h3 class="font-brush" style="font-size: 1.2rem; color: var(--yellow);">Databases / Tools</h3>
+          <article class="card tint-butter reveal-init">
+            <h3>Databases / Tools</h3>
             <div class="skill-pills-wrap">
               <span class="skill-pill">MySQL</span><span class="skill-pill">MongoDB</span><span class="skill-pill">SQLite</span><span class="skill-pill">Git</span><span class="skill-pill">GitHub</span><span class="skill-pill">Google Colab</span><span class="skill-pill">VS Code</span><span class="skill-pill">XAMPP</span>
             </div>
-          </div>
+          </article>
 
-          <div class="skill-category-card reveal-init">
-            <h3 class="font-brush" style="font-size: 1.2rem; color: var(--coral);">Security / Research</h3>
+          <article class="card tint-blush reveal-init">
+            <h3>Security / Research</h3>
             <div class="skill-pills-wrap">
               <span class="skill-pill">Cybersecurity</span><span class="skill-pill">Network Security</span><span class="skill-pill">Cryptography</span><span class="skill-pill">PQC</span><span class="skill-pill">QKD</span><span class="skill-pill">Steganography</span>
             </div>
-          </div>
+          </article>
 
-          <div class="skill-category-card reveal-init">
-            <h3 class="font-brush" style="font-size: 1.2rem; color: var(--blue);">Domains</h3>
+          <article class="card reveal-init">
+            <h3>Domains</h3>
             <div class="skill-pills-wrap">
-              <span class="skill-pill">AI/DS</span><span class="skill-pill">Computer Vision</span><span class="skill-pill">Cybersecurity</span><span class="skill-pill">Full-Stack Development</span><span class="skill-pill">Research & Innovation</span>
+              <span class="skill-pill">AI/DS</span><span class="skill-pill">Computer Vision</span><span class="skill-pill">Cybersecurity</span><span class="skill-pill">Full-Stack Development</span><span class="skill-pill">Research &amp; Innovation</span>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1107,68 +948,68 @@
     <!-- ==========================================================================
          CERTIFICATIONS & PROFESSIONAL MEMBERSHIPS
          ========================================================================== -->
-    <section id="certifications" class="certifications-section">
+    <section id="certifications">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Verified Credentials</div>
-          <h2 class="section-title">CERTIFICATIONS & MEMBERSHIPS</h2>
+          <span class="section-pretitle">Verified credentials</span>
+          <h2>Certifications &amp; memberships</h2>
         </div>
 
         <div class="certs-grid">
-          <div class="cert-card-list">
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>NPTEL Principles of Modern CDMA/MIMO/OFDM Wireless Communications</h4><div class="cert-issuer">IIT Kanpur</div></div>
-              <span class="cert-tier" style="background: rgba(250, 204, 21, 0.16); color: var(--yellow); border-color: rgba(250, 204, 21, 0.4);">Elite + Gold • Topper 5%</span>
+          <div class="cert-list">
+            <div class="cert-item reveal-init">
+              <div><h4>NPTEL Principles of Modern CDMA/MIMO/OFDM Wireless Communications</h4><span class="small-note">IIT Kanpur</span></div>
+              <span class="badge-pill tint-butter">Elite + Gold · Topper 5%</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>NPTEL Management Information System</h4><div class="cert-issuer">IIT Kharagpur</div></div>
-              <span class="cert-tier">Elite + Silver</span>
+            <div class="cert-item reveal-init">
+              <div><h4>NPTEL Management Information System</h4><span class="small-note">IIT Kharagpur</span></div>
+              <span class="badge-pill">Elite + Silver</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>NPTEL German-I</h4><div class="cert-issuer">IIT Madras</div></div>
-              <span class="cert-tier">Elite</span>
+            <div class="cert-item reveal-init">
+              <div><h4>NPTEL German-I</h4><span class="small-note">IIT Madras</span></div>
+              <span class="badge-pill">Elite</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>Python Programming with Red Hat (AD141-RHA)</h4><div class="cert-issuer">Red Hat</div></div>
-              <span class="cert-tier">Certified</span>
+            <div class="cert-item reveal-init">
+              <div><h4>Python Programming with Red Hat (AD141-RHA)</h4><span class="small-note">Red Hat</span></div>
+              <span class="badge-pill">Certified</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>Artificial Intelligence for All</h4><div class="cert-issuer">IUCEE</div></div>
-              <span class="cert-tier">Certified</span>
+            <div class="cert-item reveal-init">
+              <div><h4>Artificial Intelligence for All</h4><span class="small-note">IUCEE</span></div>
+              <span class="badge-pill">Certified</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>Quantum Machine Learning Fundamentals</h4><div class="cert-issuer">CybraneX</div></div>
-              <span class="cert-tier">Certified</span>
+            <div class="cert-item reveal-init">
+              <div><h4>Quantum Machine Learning Fundamentals</h4><span class="small-note">CybraneX</span></div>
+              <span class="badge-pill">Certified</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>Ethical Hacking</h4><div class="cert-issuer">AICTE</div></div>
-              <span class="cert-tier">Certified</span>
+            <div class="cert-item reveal-init">
+              <div><h4>Ethical Hacking</h4><span class="small-note">AICTE</span></div>
+              <span class="badge-pill">Certified</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>Python Full Stack Developer</h4><div class="cert-issuer">AICTE</div></div>
-              <span class="cert-tier">Certified</span>
+            <div class="cert-item reveal-init">
+              <div><h4>Python Full Stack Developer</h4><span class="small-note">AICTE</span></div>
+              <span class="badge-pill">Certified</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>Cisco Cybersecurity</h4><div class="cert-issuer">Cisco Networking Academy</div></div>
-              <span class="cert-tier">Certified</span>
+            <div class="cert-item reveal-init">
+              <div><h4>Cisco Cybersecurity</h4><span class="small-note">Cisco Networking Academy</span></div>
+              <span class="badge-pill">Certified</span>
             </div>
-            <div class="cert-entry reveal-init">
-              <div class="cert-info"><h4>Tata Cybersecurity Analyst Simulation</h4><div class="cert-issuer">Tata Group</div></div>
-              <span class="cert-tier">Simulation</span>
+            <div class="cert-item reveal-init">
+              <div><h4>Tata Cybersecurity Analyst Simulation</h4><span class="small-note">Tata Group</span></div>
+              <span class="badge-pill">Simulation</span>
             </div>
           </div>
 
-          <div class="memberships-box reveal-init">
-            <span class="badge-tag">Professional Memberships</span>
-            <h3 class="font-brush" style="font-size: 1.35rem; margin-top: 0.8rem;">Societies & Clubs</h3>
-            <ul class="member-list">
-              <li class="member-item"><span><strong>Institution of Engineers India (IEI)</strong></span></li>
-              <li class="member-item"><span><strong>IUCEE</strong></span></li>
-              <li class="member-item"><span><strong>GDG On Campus SAKEC</strong></span></li>
-              <li class="member-item"><span><strong>Kalavrund</strong> – SAKEC's Artist Club</span></li>
-              <li class="member-item"><span><strong>Sambodhi</strong> – SAKEC's Writers Club</span></li>
+          <article class="card tint-lilac reveal-init">
+            <span class="badge-pill">Professional memberships</span>
+            <h3 style="margin-top:0.85rem;">Societies &amp; clubs</h3>
+            <ul class="clean-list">
+              <li><strong>Institution of Engineers India (IEI)</strong></li>
+              <li><strong>IUCEE</strong></li>
+              <li><strong>GDG On Campus SAKEC</strong></li>
+              <li><strong>Kalavrund</strong> – SAKEC's Artist Club</li>
+              <li><strong>Sambodhi</strong> – SAKEC's Writers Club</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1176,88 +1017,83 @@
     <!-- ==========================================================================
          BEYOND THE CODE (DIGITAL PRESENCE)
          ========================================================================== -->
-    <section id="presence" class="presence-section">
+    <section id="presence">
       <div class="container">
         <div class="section-header reveal-init">
-          <div class="section-pretitle">// Multi-Faceted Identity</div>
-          <h2 class="section-title">BEYOND THE CODE</h2>
+          <span class="section-pretitle">Multi-faceted identity</span>
+          <h2>Beyond the code</h2>
           <p class="section-subtitle">Different platforms. Different interests. One digital identity.</p>
         </div>
 
-        <div class="digital-presence-grid">
-          <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer" class="presence-card presence-col-6 presence-instagram reveal-init">
+        <div class="presence-grid">
+          <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer" class="card tint-blush presence-card presence-col-6 reveal-init">
             <div>
-              <div class="presence-card-top">
-                <div class="presence-icon-badge" style="background: rgba(244, 63, 94, 0.16); color: var(--pink);">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <div class="presence-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 </div>
-                <span class="presence-badge" style="background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4);">Public Content Creation</span>
+                <span class="badge-pill">Public content creation</span>
               </div>
-              <h3 class="presence-platform">Instagram</h3>
-              <div class="presence-handle">@bandu_scribbles</div>
-              <p class="presence-desc">My public content creation platform where I share creative content, visual expression, and ideas outside engineering.</p>
+              <h3>Instagram · @bandu_scribbles</h3>
+              <p>My public content creation platform where I share creative content, visual expression, and ideas outside engineering.</p>
             </div>
-            <div class="presence-action"><span>Follow @bandu_scribbles ↗</span></div>
+            <span class="pin-link">Follow @bandu_scribbles ↗</span>
           </a>
 
-          <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer" class="presence-card presence-col-6 presence-youtube reveal-init">
+          <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer" class="card tint-butter presence-card presence-col-6 reveal-init">
             <div>
-              <div class="presence-card-top">
-                <div class="presence-icon-badge" style="background: rgba(255, 107, 74, 0.16); color: var(--coral);">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              <div class="presence-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
                 </div>
-                <span class="presence-badge" style="background: rgba(255, 107, 74, 0.16); color: #fdba74; border: 1px solid rgba(255, 107, 74, 0.4);">Food & Recipes</span>
+                <span class="badge-pill">Food &amp; recipes</span>
               </div>
-              <h3 class="presence-platform">YouTube</h3>
-              <div class="presence-handle">@Khodkarbandya</div>
-              <p class="presence-desc">My YouTube channel dedicated to food-related content, cooking, and authentic recipes.</p>
+              <h3>YouTube · @Khodkarbandya</h3>
+              <p>My YouTube channel dedicated to food-related content, cooking, and authentic recipes.</p>
             </div>
-            <div class="presence-action"><span>Visit @Khodkarbandya ↗</span></div>
+            <span class="pin-link">Visit @Khodkarbandya ↗</span>
           </a>
 
-          <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer" class="presence-card presence-col-4 presence-linkedin reveal-init">
+          <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer" class="card tint-sky presence-card presence-col-4 reveal-init">
             <div>
-              <div class="presence-card-top">
-                <div class="presence-icon-badge" style="background: rgba(59, 130, 246, 0.16); color: #60a5fa;">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <div class="presence-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 </div>
-                <span class="presence-badge" style="background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4);">Professional Network</span>
+                <span class="badge-pill">Professional</span>
               </div>
-              <h3 class="presence-platform">LinkedIn</h3>
-              <div class="presence-handle">prem-baraskar-a155b2327</div>
-              <p class="presence-desc">Professional networking, career updates, and research milestones.</p>
+              <h3>LinkedIn</h3>
+              <p>Professional networking, career updates, and research milestones.</p>
             </div>
-            <div class="presence-action"><span>Connect ↗</span></div>
+            <span class="pin-link">Connect ↗</span>
           </a>
 
-          <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="presence-card presence-col-4 presence-github reveal-init">
+          <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="card tint-sage presence-card presence-col-4 reveal-init">
             <div>
-              <div class="presence-card-top">
-                <div class="presence-icon-badge" style="background: rgba(34, 211, 238, 0.14); color: var(--cyan);">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              <div class="presence-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 </div>
-                <span class="presence-badge" style="background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.4);">Open Source</span>
+                <span class="badge-pill">Open source</span>
               </div>
-              <h3 class="presence-platform">GitHub</h3>
-              <div class="presence-handle">@PremB2907</div>
-              <p class="presence-desc">Open-source projects, repositories, and technical experiments.</p>
+              <h3>GitHub · @PremB2907</h3>
+              <p>Open-source projects, repositories, and technical experiments.</p>
             </div>
-            <div class="presence-action"><span>View Code ↗</span></div>
+            <span class="pin-link">View code ↗</span>
           </a>
 
-          <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer" class="presence-card presence-col-4 presence-x reveal-init">
+          <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer" class="card tint-lilac presence-card presence-col-4 reveal-init">
             <div>
-              <div class="presence-card-top">
-                <div class="presence-icon-badge" style="background: rgba(255, 255, 255, 0.08); color: #fff;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              <div class="presence-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
                 </div>
-                <span class="presence-badge" style="background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2);">Thoughts & Updates</span>
+                <span class="badge-pill">Updates</span>
               </div>
-              <h3 class="presence-platform">X / Twitter</h3>
-              <div class="presence-handle">@PremB2907</div>
-              <p class="presence-desc">Thoughts, opinions, AI notes, and real-time updates.</p>
+              <h3>X · @PremB2907</h3>
+              <p>Thoughts, opinions, AI notes, and real-time updates.</p>
             </div>
-            <div class="presence-action"><span>Follow @PremB2907 ↗</span></div>
+            <span class="pin-link">Follow @PremB2907 ↗</span>
           </a>
         </div>
       </div>
@@ -1266,70 +1102,59 @@
     <!-- ==========================================================================
          CONTACT SECTION
          ========================================================================== -->
-    <section id="contact" class="contact-section">
+    <section id="contact">
       <div class="container">
         <div class="contact-box reveal-init">
           <div>
-            <div class="section-pretitle">// Say Hello!</div>
-            <h2 class="contact-headline">
-              LET’S MAKE SOMETHING <span class="circled-word">DOPE!</span>
-            </h2>
-            <p style="color: var(--text-muted); font-size: 1rem; max-width: 500px;">
-              Open for AI research collaborations, full-stack product architecture, speaking engagements, and creative technology ventures.
-            </p>
+            <span class="section-pretitle">Say hello</span>
+            <h2>Let’s build something meaningful.</h2>
+            <p style="margin-top:0.75rem;">Open for AI research collaborations, full-stack product architecture, speaking engagements, and creative technology ventures.</p>
 
-            <div class="contact-channel-list">
-              <div class="contact-item" style="justify-content: space-between; flex-wrap: wrap;">
-                <a href="mailto:prem.baraskar24@sakec.ac.in" style="display:flex; align-items:center; gap:1rem; text-decoration:none; color:inherit;">
-                  <div class="contact-icon-box">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                  </div>
-                  <div>
-                    <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">DIRECT EMAIL</div>
-                    <div style="font-weight: 700;">prem.baraskar24@sakec.ac.in</div>
-                  </div>
+            <div class="contact-list">
+              <div class="contact-row">
+                <a href="mailto:prem.baraskar24@sakec.ac.in" class="contact-link">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </span>
+                  <span>prem.baraskar24@sakec.ac.in</span>
                 </a>
-                <button type="button" class="copy-btn" data-copy="prem.baraskar24@sakec.ac.in" aria-label="Copy email address">Copy Email</button>
+                <button type="button" class="btn-pill btn-soft" data-copy="prem.baraskar24@sakec.ac.in">Copy email</button>
               </div>
 
-              <a href="tel:+918692070513" class="contact-item">
-                <div class="contact-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">PHONE</div>
-                  <div style="font-weight: 700;">+91-8692070513</div>
-                </div>
-              </a>
+              <div class="contact-row">
+                <a href="tel:+918692070513" class="contact-link">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </span>
+                  <span>+91-8692070513</span>
+                </a>
+              </div>
 
-              <div class="contact-item">
-                <div class="contact-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">LOCATION</div>
-                  <div style="font-weight: 700;">Mumbai, Maharashtra, India</div>
-                </div>
+              <div class="contact-row">
+                <span class="contact-link">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  </span>
+                  <span>Mumbai, Maharashtra, India</span>
+                </span>
               </div>
             </div>
           </div>
 
-          <div style="background: rgba(255,255,255,0.03); border: 1.5px dashed var(--border-strong); border-radius: var(--radius-md); padding: 2rem;">
-            <span class="badge-tag" style="background: rgba(196, 240, 0, 0.14); color: var(--lime); border-color: rgba(196, 240, 0, 0.4);">Official CV</span>
-            <h3 class="font-brush" style="font-size: 1.45rem; margin: 0.75rem 0 0.45rem 0;">Download Resume</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.4rem;">
-              Complete three-page resume covering academic SGPA, Inderscience & Springer publications, patent, and CTO deliveries.
-            </p>
-            <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-lime" style="width: 100%; justify-content: center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <div class="card tint-blush" style="box-shadow:none;">
+            <span class="badge-pill">Official CV</span>
+            <h3 style="margin-top:0.85rem;">Download Resume</h3>
+            <p class="small-note" style="margin:0.45rem 0 1.25rem;">Complete three-page resume covering academic SGPA, Inderscience &amp; Springer publications, patent, and CTO deliveries.</p>
+            <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" class="btn-pill btn-accent" style="width:100%;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               <span>Download Resume (PDF)</span>
             </a>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.25rem;">
-              <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-secondary" style="flex: 1; justify-content: center; font-size: 0.8rem; padding: 0.5rem 0.9rem;">LinkedIn</a>
-              <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="btn-pill btn-secondary" style="flex: 1; justify-content: center; font-size: 0.8rem; padding: 0.5rem 0.9rem;">GitHub</a>
-              <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer" class="btn-pill btn-secondary" style="flex: 1; justify-content: center; font-size: 0.8rem; padding: 0.5rem 0.9rem;">Instagram</a>
-              <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer" class="btn-pill btn-secondary" style="flex: 1; justify-content: center; font-size: 0.8rem; padding: 0.5rem 0.9rem;">X</a>
-              <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer" class="btn-pill btn-secondary" style="flex: 1; justify-content: center; font-size: 0.8rem; padding: 0.5rem 0.9rem;">YouTube</a>
+            <div class="hero-socials" style="margin-top:1rem;">
+              <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer" class="social-pill" style="flex:1; justify-content:center;">LinkedIn</a>
+              <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="social-pill" style="flex:1; justify-content:center;">GitHub</a>
+              <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer" class="social-pill" style="flex:1; justify-content:center;">Instagram</a>
+              <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer" class="social-pill" style="flex:1; justify-content:center;">X</a>
+              <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer" class="social-pill" style="flex:1; justify-content:center;">YouTube</a>
             </div>
           </div>
         </div>
@@ -1338,36 +1163,59 @@
   </main>
 
   <!-- ==========================================================================
+       PROJECT DETAIL DIALOG (CENTERED DESKTOP / BOTTOM SHEET MOBILE)
+       ========================================================================== -->
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <span class="badge-pill" id="dialog-badge">Project</span>
+          <h3 id="dialog-title" style="margin-top:0.5rem;">Title</h3>
+          <p class="small-note" id="dialog-sub">Subtitle</p>
+        </div>
+        <button type="button" class="icon-btn" id="dialog-close" aria-label="Close project details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <img id="dialog-img" class="dialog-img" src="assets/images/voice-chat.webp" width="1200" height="654" alt="">
+      <p id="dialog-desc" style="margin-bottom:1rem;"></p>
+      <div id="dialog-tags" class="tag-row"></div>
+      <div style="margin-top:1rem;">
+        <a id="dialog-link" href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" class="btn-pill btn-accent">Open on GitHub ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==========================================================================
        SITE FOOTER
        ========================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
         <div>
-          <div class="font-brush" style="color: var(--text-main); font-size: 1.15rem;">PREM BARASKAR<span style="color: var(--lime);">.</span></div>
-          <div>B.Tech Information Technology • SAKEC (2024–2028) • Mumbai, India</div>
+          <div style="font-family:var(--font-display); font-size:1.15rem; color:var(--text);">Prem Baraskar</div>
+          <p class="small-note">B.Tech Information Technology · SAKEC (2024–2028) · Mumbai, India</p>
         </div>
 
-        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem;">
-          <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">LinkedIn</a>
-          <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">GitHub</a>
-          <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">Instagram</a>
-          <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">X</a>
-          <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: none;">YouTube</a>
-          <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" style="color: var(--lime); text-decoration: none; font-weight: 700;">Download Resume</a>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/prem-baraskar-a155b2327/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/PremB2907" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/bandu_scribbles" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com/PremB2907" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.youtube.com/@Khodkarbandya" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="resume.pdf" download="Prem_Baraskar_Resume.pdf" style="color:var(--accent); font-weight:600;">Download Resume</a>
         </div>
 
-        <div class="font-hand" style="font-size: 1.1rem; color: var(--cyan);">
-          Handcrafted with HTML5, CSS3 & Vanilla JS
+        <div class="visitor-pill" id="visitor-footer" hidden>
+          <span>Visitors</span>
+          <strong data-visitor-count>0</strong>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts -->
   <script src="js/script.js"></script>
 </body>
 </html>

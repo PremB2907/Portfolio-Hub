@@ -12,13 +12,15 @@ Live URL: **[https://premb2907.github.io/Portfolio-Hub/](https://premb2907.githu
 ## 🏛 Architecture & Features
 
 - **Zero-Dependency Static Architecture**: Pure **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)** with zero build tools or frameworks.
-- **Visual Identity**: Deep charcoal dark theme with brush (`Permanent Marker`), handwritten (`Caveat`), expressive geometric (`Bricolage Grotesque`), clean sans (`DM Sans`), and mono (`JetBrains Mono`) typography, paired with hand-drawn SVG doodles.
+- **Visual Identity**: Warm cream light theme (`#F7F4EF`) and warm dark theme (`#121110`) with Pinterest red accents (`#E60023` / `#FF4D63`), soft section tints (blush, sage, butter, sky, lilac), and self-hosted `Fraunces` + `Plus Jakarta Sans` variable fonts.
 - **Interactive Micro-Experiences**:
-  - Pointer-revealed dot-grid spotlight & radial card glow.
-  - Magnetic CTA buttons (`data-mag`) and count-up hero statistics.
+  - Light/Dark theme toggle with `prefers-color-scheme` detection and flash-free `localStorage` persistence.
+  - Pointer-reactive Fraunces variable-weight hero typography (disabled on touch devices and `prefers-reduced-motion`).
+  - Pinterest-style masonry project wall (3 columns on desktop, 2 columns on mobile) with an accessible detail modal / mobile bottom sheet.
   - Live Mumbai IST clock (`Asia/Kolkata`) in the About bento grid.
-  - Interactive status filter chips for Research Papers (`All`, `Submitted`, `With Editor`) and category filters for Projects (`All`, `AI & ML`, `Security`, `Systems`, `Creative`).
-  - One-click **Copy Email** button with toast notification.
+  - Interactive status filter chips for Research Papers (`All`, `Submitted`, `With editor`) and category filters for Projects (`All`, `AI & ML`, `Security`, `Systems`, `Creative`).
+  - One-click **Copy email** button with toast notification.
+  - **Visitor Counter**: Powered by `counterapi.dev` v2 REST API (`js/script.js` → `CONFIG.COUNTER_WORKSPACE` = `"premb2907-portfolio-hub"`, `CONFIG.COUNTER_KEY` = `"visits"`). Counts at most once per browser per day via `localStorage`, skips incrementing on `localhost`/`127.0.0.1`, uses a 4s `AbortController` timeout, and hides silently if the API is unreachable or the workspace hasn't been created yet. To change the workspace or counter key, edit `CONFIG` at the top of `js/script.js`.
 - **Optimized Assets**: Lightweight `.webp` project thumbnails (~732 KB total in `assets/images/`) and direct static `resume.pdf` download.
 - **GitHub Pages Native**: Strictly relative paths (`css/style.css`, `js/script.js`, `resume.pdf`, `assets/images/*`) for seamless subpath deployment.
 
