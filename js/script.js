@@ -93,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMumbaiClock();
   initCountUpStats();
   initFilters();
+  initCertifications();
   initProjectDialog();
   initCopyEmail();
   initVisitorCounter();
@@ -327,6 +328,74 @@ function initFilters() {
       });
     });
   });
+}
+
+function initCertifications() {
+  const groupsWrap = document.getElementById("cert-groups");
+  const searchInput = document.getElementById("cert-search");
+  const toggleBtn = document.getElementById("cert-toggle-btn");
+  const emptyState = document.getElementById("cert-no-matches");
+  const countNote = document.getElementById("cert-count-note");
+  if (!groupsWrap || !searchInput || !toggleBtn) return;
+
+  const cards = [...groupsWrap.querySelectorAll(".cert-group-card")];
+  const INITIAL_VISIBLE = 6;
+  let expanded = false;
+
+  const render = () => {
+    const query = searchInput.value.trim().toLowerCase();
+    const isSearching = query.length > 0;
+    let visibleGroups = 0;
+
+    cards.forEach((card, idx) => {
+      const issuer = (card.dataset.issuer || "").toLowerCase();
+      const chips = [...card.querySelectorAll(".cert-chip")];
+
+      if (!isSearching) {
+        chips.forEach((chip) => { chip.hidden = false; });
+        const show = expanded || idx < INITIAL_VISIBLE;
+        card.hidden = !show;
+        if (show) visibleGroups += 1;
+        return;
+      }
+
+      const issuerMatches = issuer.includes(query);
+      let chipMatches = 0;
+      chips.forEach((chip) => {
+        const match = issuerMatches || chip.textContent.toLowerCase().includes(query);
+        chip.hidden = !match;
+        if (match) chipMatches += 1;
+      });
+
+      const show = issuerMatches || chipMatches > 0;
+      card.hidden = !show;
+      if (show) visibleGroups += 1;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visibleGroups > 0;
+    }
+
+    toggleBtn.hidden = isSearching || cards.length <= INITIAL_VISIBLE;
+    toggleBtn.setAttribute("aria-expanded", String(expanded));
+    toggleBtn.textContent = expanded
+      ? "Show fewer issuers"
+      : `Show all issuers (${cards.length})`;
+
+    if (countNote) {
+      countNote.textContent = isSearching
+        ? `${visibleGroups} of ${cards.length} issuers`
+        : `${cards.length} issuers`;
+    }
+  };
+
+  toggleBtn.addEventListener("click", () => {
+    expanded = !expanded;
+    render();
+  });
+
+  searchInput.addEventListener("input", render);
+  render();
 }
 
 function initProjectDialog() {
