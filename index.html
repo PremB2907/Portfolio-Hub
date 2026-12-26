@@ -52,6 +52,7 @@
     crossorigin>
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/folio.css">
 </head>
 
 <body>
@@ -154,6 +155,7 @@
          HERO SECTION
          ========================================================================== -->
     <section id="hero" class="hero">
+      <div id="shelf"><p>Research, built<br>and shelved.</p></div>
       <div class="container">
         <div class="hero-layout">
           <div class="hero-meta-row">
@@ -205,7 +207,7 @@
               <span class="stat-label">B.Tech CGPA</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value"><b data-count="8" style="font-weight:400;">8</b><span>+</span></span>
+              <span class="stat-value"><b data-count="10" style="font-weight:400;">10</b><span>+</span></span>
               <span class="stat-label">Research papers</span>
             </div>
             <div class="stat-item">
@@ -440,7 +442,7 @@
         </article>
 
         <div class="filter-chips reveal-init" role="group" aria-label="Filter papers by status">
-          <button class="filter-chip" type="button" data-f="all" aria-pressed="true">All papers (7)</button>
+          <button class="filter-chip" type="button" data-f="all" aria-pressed="true">All papers (9)</button>
           <button class="filter-chip" type="button" data-f="Submitted" aria-pressed="false">Submitted (1)</button>
           <button class="filter-chip" type="button" data-f="With Editor" aria-pressed="false">With editor (6)</button>
         </div>
@@ -495,6 +497,18 @@
               Strategies and Empirical Validation</span>
             <span class="paper-journal">Int. J. of Blockchains and Cryptocurrencies</span>
             <span class="badge-pill tint-lilac">Screening</span>
+          </div>
+          <div class="paper-row" data-st="Manuscript">
+            <span class="paper-id">RP-08</span>
+            <span class="paper-name">ProteonIQ: An Evidence-Aware Neuro-Symbolic Framework for Explainable Protein Analysis and Grounded Biomedical Reasoning</span>
+            <span class="paper-journal">SN Computer Science</span>
+            <span class="badge-pill tint-butter">Manuscript</span>
+          </div>
+          <div class="paper-row" data-st="Manuscript">
+            <span class="paper-id">RP-09</span>
+            <span class="paper-name">LocalCloud: Stateful AWS-Compatible Service Emulation for Integration Testing and Workflow Validation</span>
+            <span class="paper-journal">Journal of Systems Architecture</span>
+            <span class="badge-pill tint-butter">Manuscript</span>
           </div>
         </div>
 
@@ -2030,6 +2044,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/script.js"></script>
+  <script src="js/folio.js" defer></script>
 </body>
 
 </html>
